@@ -1,0 +1,95 @@
+/* Peyda font family: Optimized with WOFF2 and WOFF */
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/PeydaWeb-Thin.woff2') format('woff2'),
+       url('../fonts/Woff/PeydaWeb-Thin.woff') format('woff');
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/peydaWeb-extralight.woff2') format('woff2'),
+       url('../fonts/Woff/peydaWeb-extralight.woff') format('woff');
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/peydaWeb-light.woff2') format('woff2'),
+       url('../fonts/Woff/peydaWeb-light.woff') format('woff');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/PeydaWeb-Regular.woff2') format('woff2'),
+       url('../fonts/Woff/PeydaWeb-Regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/PeydaWeb-Medium.woff2') format('woff2'),
+       url('../fonts/Woff/PeydaWeb-Medium.woff') format('woff');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/PeydaWeb-SemiBold.woff2') format('woff2'),
+       url('../fonts/Woff/PeydaWeb-SemiBold.woff') format('woff');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/PeydaWeb-Bold.woff2') format('woff2'),
+       url('../fonts/Woff/PeydaWeb-Bold.woff') format('woff');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/PeydaWeb-ExtraBold.woff2') format('woff2'),
+       url('../fonts/Woff/PeydaWeb-ExtraBold.woff') format('woff');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peyda';
+  src: url('../fonts/Woff2/PeydaWeb-Black.woff2') format('woff2'),
+       url('../fonts/Woff/PeydaWeb-Black.woff') format('woff');
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+/* Load this file AFTER reset.css */
+:root { 
+  --font-persian: 'Peyda', Tahoma, sans-serif; 
+}
+
+html, body, button, input, select, textarea { 
+  font-family: var(--font-persian); 
+}
+
+body { 
+  font-weight: 400; 
+}

@@ -1,0 +1,250 @@
+.header {
+    padding: var(--padding-section);
+}
+
+.header__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__menu--contents {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70vw;
+    height: 100dvh;
+    background: rgba(255, 255, 255, .75);
+    z-index: 12;
+    border-radius: 0;
+    padding: 12px 24px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    backdrop-filter: blur(18px);
+    transition: right .3s;
+}
+
+.header__menu--contents.on {
+    right: 0;
+}
+
+.header__menu--content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.header__menu--items,
+.header__submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.header__menu--items {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.header__menu--item {
+    font-size: 14px;
+    color: var(--color-primary-2);
+}
+
+.header__menu--item>a,
+.header__menu--toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    text-align: right;
+}
+
+.header__icon {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.header__icon--cart {
+    display: none;
+}
+
+.header__menu--toggle {
+    cursor: pointer;
+}
+
+.header__menu--toggle .arrow {
+    transition: transform 0.3s ease;
+}
+
+.header__menu--item.active>.header__menu--toggle .arrow {
+    transform: rotate(135deg);
+}
+
+.header__submenu {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        height 0.35s ease,
+        opacity 0.3s ease;
+}
+
+.header__menu--item.active>.header__submenu {
+    opacity: 1;
+}
+
+.header__submenu a {
+    display: block;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--color-primary-2);
+    text-decoration: none;
+}
+
+.header__menu--head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__menu--head-link img {
+    object-fit: cover;
+}
+
+.header__menu--head-close {
+    background: unset;
+    border: unset;
+    outline: unset;
+    padding: 0;
+}
+
+.header__menu--auth {
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #202A44;
+    border-radius: 12px;
+}
+
+.overlay__menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    background: rgb(0 0 0 / 50%);
+    width: 100vw;
+    height: 100vh;
+    z-index: 11;
+    transition: all .3s;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.overlay__menu.on {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Start Of Tablet Response */
+
+@media screen and (min-width :768px) {
+    .header__menu--contents {
+        width: 50vw;
+    }
+}
+
+/* End Of Tablet Response */
+
+/* Start Desktop Response */
+
+@media screen and (min-width :1024px) {
+    .header__hamburger-menu {
+        display: none;
+    }
+
+    .header__menu--contents {
+        display: flex;
+        position: static;
+        background-color: unset;
+        width: unset;
+        height: unset;
+        overflow: initial;
+        backdrop-filter: unset;
+        background-color: unset;
+    }
+
+    .header__menu--head {
+        display: none;
+    }
+
+    .header__menu--auth {
+        display: none;
+    }
+
+    .header__menu--items {
+        flex-direction: row;
+        gap: 40px;
+    }
+
+    .header__menu--toggle {
+        gap: 10px;
+    }
+
+    .header__icon--cart {
+        display: flex;
+        width: 35px;
+        height: 35px;
+        background: #202A44;
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    .header__menu--item {
+        position: relative;
+        text-wrap: nowrap;
+        white-space: nowrap;
+    }
+
+    .header__submenu {
+        height: auto;
+        box-shadow: 0 0 5px #00000027;
+        border-radius: 5px;
+        width: 100%;
+        top: 35px;
+        max-height: 0;
+        will-change: max-height;
+        visibility: hidden;
+        transition: max-height .5s ease-in, visibility .5s ease-in;
+        position: absolute;
+        opacity: 1;
+        z-index: 5;
+        background-color: #fff;
+    }
+
+    .header__menu--item:hover .header__submenu {
+        visibility: visible;
+        max-height: 600px;
+    }
+
+    .header__menu--toggle .arrow {
+        transition: transform 0.5s ease;
+    }
+
+    .header__menu--item:hover .arrow {
+        transform: rotate(180deg);
+    }
+
+}
+
+/* End Desktop Response */

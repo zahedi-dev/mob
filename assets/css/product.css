@@ -1,0 +1,1878 @@
+.breadcrumb__page-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    color: #6484A8;
+    font-size: 12px;
+}
+
+.breadcrumb a {
+    color: inherit;
+    text-decoration: none
+}
+
+.breadcrumb a:last-child {
+    font-weight: 700;
+}
+
+/* Start Tablet Response */
+@media screen and (min-width :768px) {
+    .breadcrumb {
+        font-size: 16px
+    }
+}
+
+/* End Of Tablet Response */
+
+
+
+:root {
+    --color-navy: #1e2438;
+    --color-navy-hover: #2c3552;
+    --color-yellow: #fdf08a;
+    --color-yellow-soft: #fefce8;
+    --color-yellow-grad: linear-gradient(180deg, #fdf39c 0%, #fef9c3 100%);
+    --color-bg: #ffffff;
+    --color-surface: #f8f9fa;
+    --color-surface-alt: #f3f4f6;
+    --color-border: #e5e7eb;
+    --color-text: #1f2937;
+    --color-text-muted: #6b7280;
+    --color-text-light: #9ca3af;
+    --color-pink-accent: #ec4899;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 6px 20px rgba(30, 36, 56, 0.08);
+    --shadow-sticky: 0 -4px 16px rgba(0, 0, 0, 0.06);
+
+    --font-main: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --transition: 0.2s ease;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-navy);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 20px;
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-navy-hover);
+}
+
+/* =========================================
+   4. گالری و بخش اصلی محصول (Product & Gallery)
+   ========================================= */
+.product {
+    margin-top: 18px;
+}
+
+.product__layout {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 16px;
+}
+
+/* در موبایل تصاویر کوچک کنار عکس اصلی (سمت چپ در RTL) قرار می‌گیرند */
+.gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+
+.gallery__main {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    box-shadow: 0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08);
+}
+
+.gallery__main-img {
+    max-height: 180px;
+    width: 90px;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+}
+
+.gallery__copy-btn {
+    position: absolute;
+    bottom: 13px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: rgba(244, 235, 108, 1);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery__thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.gallery__thumb {
+    width: 75px;
+    height: 54px;
+    background-color: #fff;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color var(--transition);
+    box-shadow: 0px 12px 16px -4px rgba(16, 24, 40, 0.08), 0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+}
+
+.gallery__thumb img {
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.gallery__thumb--active {
+    border-color: rgba(238, 238, 240, 1);
+}
+
+/* اطلاعات محصول */
+.product__header {
+    margin-bottom: 10px;
+}
+
+.product__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #202A44;
+}
+
+.product__desktop-price {
+    display: none;
+}
+
+.product__config-box {
+    background-color: #F7F9FA;
+    border-radius: 12px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* باکس انتخاب مدل گوشی در موبایل */
+.device-mobile__label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #6484A8;
+    margin-bottom: 12px;
+}
+
+.device-mobile__bar {
+    background-color: #2E3C63;
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.device-mobile__selected {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.device-mobile__change-btn {
+    background-color: #ffffff;
+    color: #202A44;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    width: 96px;
+    height: 36px;
+}
+
+.device-desktop {
+    display: none;
+}
+
+/* انتخاب جنس قاب */
+/* انتخاب جنس قاب */
+.material-selector__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.material-selector__title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #6484A8;
+}
+
+.material-selector__guide-badge {
+    background-color: #e0e7ff;
+    color: #6F8EEA;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    width: 40px;
+    height: 24px;
+    line-height: 2;
+}
+
+.material-selector__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.material-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    border: 1px solid #EEEEF0;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.material-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.material-card__radio-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.material-card__radio {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-text-light);
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.25s ease, border-width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.material-card--active .material-card__radio {
+    border-color: #34446E;
+    border-width: 5px;
+}
+
+.material-card__name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6484A8;
+    transition: color 0.25s ease;
+}
+
+.material-card--active .material-card__name {
+    color: #34446E;
+}
+
+.material-card__price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #34446E;
+    white-space: nowrap;
+}
+
+.material-card__price small {
+    margin-right: 4px;
+}
+
+/* انیمیشن نرم باز و بسته شدن توضیحات کارت */
+.material-card__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.25s ease;
+}
+
+.material-card--active .material-card__body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.material-card__body-inner {
+    overflow: hidden;
+}
+
+.material-card__content-wrap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #e5e7eb;
+}
+
+.material-card__desc {
+    font-size: 12px;
+    color: #34446E;
+    line-height: 16px;
+}
+
+.material-card__samples {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.material-card__samples img {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+}
+
+.product__desktop-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 16px;
+    flex-direction: column;
+}
+
+.mobile__price {
+    color: #34446E;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.product__price-control {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #6484A8;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 6px 10px;
+    min-width: 115px;
+    height: 46px;
+}
+
+.qty-control__btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.product__add-btn {
+    height: 40px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    background-color: #34446E;
+    width: 100%;
+}
+
+.qty-control__value {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* =========================================
+   5. تب‌ها و آکاردئون راهنما (Tabs & Accordion)
+   ========================================= */
+.product-tabs {
+    margin-top: 8px;
+}
+
+.product-tabs__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 20px;
+    padding: 0 6px;
+}
+
+.product-tabs__btn {
+    background: transparent;
+    border: none;
+    padding: 10px 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #202A44;
+    position: relative;
+    flex: 1;
+}
+
+.product-tabs__btn--active {
+    font-weight: 700;
+}
+
+.product-tabs__btn--active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background-color: #F4EB6C;
+    border-radius: 2px;
+}
+
+.product-tabs__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =========================================
+   بخش نظرات کاربران (Reviews Section)
+   ========================================= */
+.reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.reviews__list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* کارت نظر */
+.review-card {
+    background-color: #ffffff;
+    border: 1px solid #EEF2FF;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.review-card__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.review-card__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #F1F4F9 0%, #E2E8F0 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.review-card__author {
+    font-size: 14px;
+    font-weight: 600;
+    color: #34446E;
+}
+
+.review-card__text {
+    font-size: 12px;
+    color: #202A44;
+    line-height: 16px;
+}
+
+.review-card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* در RTL به سمت چپ کارت می‌چسبد */
+    gap: 10px;
+}
+
+.review-card__vote-btn {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.review-card__vote-btn:hover {
+    color: #6484A8;
+}
+
+.review-card__vote-btn--active {
+    color: #34446E;
+}
+
+/* باکس ثبت نظر (نمای موبایل) */
+.reviews__cta {
+    background-color: #ffffff;
+    border: 1px solid #EEEEF0;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.reviews__cta-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reviews__cta-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 18px;
+    background-color: #F3F4F5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.reviews__cta-text {
+    font-size: 12px;
+    color: #202A44;
+    line-height: 1.5;
+}
+
+.reviews__cta-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: #34446E;
+    color: #ffffff;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.reviews__cta-btn:hover {
+    background-color: #2c3552;
+}
+
+.reviews__cta-btn-label {
+    display: none;
+    /* در موبایل فقط آیکون فلش نمایش داده می‌شود */
+}
+
+.product-tabs__heading {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000000;
+}
+
+.product-tabs__intro {
+    font-size: 14px;
+    color: #000000;
+    line-height: 24px;
+}
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.accordion__item {
+    background-color: #F3F4F5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.accordion__header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: right;
+    cursor: pointer;
+}
+
+.accordion__title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.accordion__title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #34446E;
+}
+
+.accordion__subtitle {
+    font-size: 12px;
+    color: #6484A8;
+}
+
+.accordion__icon {
+    color: var(--color-text-muted);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.accordion__item--open .accordion__icon {
+    transform: rotate(180deg);
+    color: #34446E;
+}
+
+/* انیمیشن نرم باز و بسته شدن */
+.accordion__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.25s ease;
+}
+
+.accordion__item--open .accordion__content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.accordion__content-inner {
+    overflow: hidden;
+}
+
+.accordion__inner-box {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 12px 10px;
+    margin: 0 14px 14px;
+    /* فاصله به جای padding روی محتوا تا انیمیشن پرش نداشته باشد */
+    font-size: 12px;
+    color: var(--color-text-muted);
+    line-height: 20px;
+}
+
+/* =========================================
+   9. نوار ثابت پایین موبایل (Sticky Cart Bar)
+   ========================================= */
+.sticky-bar {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-sticky);
+    border-top: 1px solid var(--color-border);
+    padding: 10px 16px;
+    z-index: 60;
+}
+
+.sticky-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sticky-bar__btn {
+    flex: 1;
+    padding-block: 11px;
+}
+
+.sticky-bar__price-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.sticky-bar__label {
+    font-size: 10px;
+    color: var(--color-text-light);
+}
+
+.sticky-bar__amount {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-navy);
+}
+
+.sticky-bar__amount small {
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* =========================================
+   انتخاب برند و مدل گوشی (۱۰۰٪ Mobile-First)
+   ========================================= */
+
+.device-desktop {
+    display: none;
+}
+
+/* باتم شیت موبایل (الگوی دقیق categories.css) */
+.product-device-sidebar {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 120;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.product-device-sidebar.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.product-device-sidebar .sidebar__panel {
+    display: none;
+    position: relative;
+    width: 100%;
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 24px 24px 0 0;
+    padding: 32px 16px 20px;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0px 3px 34.4px 0px #0000000F;
+}
+
+.product-device-sidebar.active-display .sidebar__panel.sidebar__active {
+    display: flex;
+}
+
+/* هندل درگ کشویی بالای باتم شیت */
+.product-device-sidebar .mobile-sheet-handle {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 84px;
+    height: 24px;
+    padding: 2px 0 0;
+    margin: -20px auto 2px;
+    border: 0;
+    background: transparent;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.product-device-sidebar .mobile-sheet-handle:active {
+    cursor: grabbing;
+}
+
+.product-device-sidebar .mobile-sheet-handle__bar {
+    width: 40px;
+    height: 5px;
+    border-radius: 999px;
+    background: #dedede;
+}
+
+/* هدر باتم شیت */
+.product-device-sidebar .sidebar__heading {
+    font-size: 16px;
+    color: #202A44;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 6px 4px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-device-sidebar .sidebar__heading--head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-device-sidebar .clearFilters {
+    border: 0;
+    background: none;
+    color: #910C08;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.product-device-sidebar .clearFilters[hidden] {
+    display: none;
+}
+
+/* اسلاید افقی دو مرحله‌ای (برند -> مدل) */
+.product-device-sidebar .sidebar__panel--content {
+    display: flex;
+    flex-direction: row;
+    direction: rtl;
+    gap: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 60vh;
+    scrollbar-width: none;
+}
+
+.product-device-sidebar .filter__data .sidebar__panel--content>fieldset {
+    flex: 0 0 100%;
+    min-width: 0;
+    border: 1px solid #EEEEF0;
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform: translateX(0);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-device-sidebar .filter__data.next .sidebar__panel--content>fieldset {
+    transform: translateX(100%);
+}
+
+.product-device-sidebar legend {
+    float: right;
+    width: 100%;
+    text-align: right;
+    font-size: 15px;
+    font-weight: 700;
+    color: #34446E;
+    margin-bottom: 4px;
+}
+
+.product-device-sidebar .filters__more--content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.product-device-sidebar label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 15px;
+    color: #202A44;
+    cursor: pointer;
+}
+
+.product-device-sidebar label .checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #EEEEF0;
+    border-radius: 6px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.product-device-sidebar label .checkbox::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 20px;
+    display: inline-block;
+    border-right: 4px solid #fff;
+    border-bottom: 4px solid #fff;
+    transform: rotate(45deg) scale(0.5);
+    border-radius: 4px;
+    top: -2px;
+    left: 3px;
+    visibility: hidden;
+}
+
+.product-device-sidebar label input:checked+.checkbox {
+    background-color: #34446E;
+    border-color: #34446E;
+}
+
+.product-device-sidebar label input:checked+.checkbox::after {
+    visibility: visible;
+}
+
+/* کادر جستجو و ارتفاع ثابت لیست مدل‌ها (بدون پرش) */
+.product-device-sidebar .filters__search--parent {
+    position: relative;
+}
+
+.product-device-sidebar .filters__search {
+    border: 1px solid #EEEEF0;
+    border-radius: 14px;
+    padding: 12px 14px 12px 42px;
+    font-size: 14px;
+    width: 100%;
+    color: #34446E;
+    font-weight: 500;
+    outline: none;
+}
+
+.product-device-sidebar .filters__search::placeholder {
+    color: #6484A8;
+}
+
+.product-device-sidebar .search__icons {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    transform: translateY(-50%);
+}
+
+.product-device-sidebar .search__icons svg {
+    position: absolute;
+    inset: 0;
+    width: 22px;
+    height: 22px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.product-device-sidebar .search .search__icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.product-device-sidebar .search .delete__icon {
+    opacity: 0;
+    transform: scale(0.65);
+    pointer-events: none;
+}
+
+.product-device-sidebar .delete .search__icon {
+    opacity: 0;
+    transform: scale(0.65);
+    pointer-events: none;
+}
+
+.product-device-sidebar .delete .delete__icon {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.product-device-sidebar .model-search-container {
+    position: relative;
+    height: 200px;
+    min-height: 200px;
+    max-height: 200px;
+    flex-shrink: 0;
+}
+
+.product-device-sidebar .model__mobiles {
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-left: 8px;
+    scrollbar-color: #34446E #EEEEF0;
+    scrollbar-width: thin;
+}
+
+.product-device-sidebar .model__mobiles::-webkit-scrollbar {
+    width: 5px;
+}
+
+.product-device-sidebar .model__mobiles::-webkit-scrollbar-track {
+    background: #EEEEF0;
+    border-radius: 50px;
+}
+
+.product-device-sidebar .model__mobiles::-webkit-scrollbar-thumb {
+    background: #34446E;
+    border-radius: 50px;
+}
+
+.product-device-sidebar .model__mobiles>label[hidden] {
+    display: none;
+}
+
+.product-device-sidebar .filter-search-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6484A8;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.product-device-sidebar .filter-search-empty[hidden] {
+    display: none;
+}
+
+/* دکمه‌های پایین باتم شیت (قبلی / اعمال / بعدی) */
+.product-device-sidebar .mobile__filter--btn {
+    display: flex;
+    gap: 12px;
+}
+
+.product-device-sidebar .mobile__filter--btn button {
+    width: 100%;
+    border-radius: 10px;
+    background: #34446E;
+    color: #ffffff;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    border: none;
+    transition: opacity 0.2s ease;
+}
+
+.product-device-sidebar .filter__data .mobile__filter--btn button[data-pre-sidebar] {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.product-device-sidebar .filter__data .mobile__filter--btn button[data-apply-sidebar] {
+    display: none;
+}
+
+.product-device-sidebar .filter__data.next .mobile__filter--btn button[data-apply-sidebar] {
+    display: block;
+}
+
+.product-device-sidebar .filter__data.next .mobile__filter--btn button[data-next-sidebar] {
+    display: none;
+}
+
+.product-device-sidebar .filter__data.next .mobile__filter--btn button[data-pre-sidebar] {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =========================================
+   پنجره ثبت نظر: باتم شیت موبایل و مدال دسکتاپ (Mobile-First)
+   ========================================= */
+.review-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    display: flex;
+    align-items: flex-end;
+    /* در موبایل از پایین باز می‌شود */
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.review-modal--open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.review-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(32, 42, 68, 0.5);
+}
+
+.review-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-radius: 24px 24px 0 0;
+    padding: 12px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.review-modal--open .review-modal__dialog {
+    transform: translateY(0);
+}
+
+/* دستگیره کشویی بالای باتم شیت (مخصوص موبایل) */
+.review-modal__handle {
+    width: 48px;
+    height: 4px;
+    background-color: #E2E8F0;
+    border-radius: 99px;
+    margin: 0 auto 4px;
+    flex-shrink: 0;
+    touch-action: none;
+    cursor: grab;
+    position: relative;
+}
+
+.review-modal__handle::before {
+    content: "";
+    position: absolute;
+    inset: -12px -24px;
+}
+
+/* هدر */
+.review-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.review-modal__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-modal__badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #F3F4F5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.review-modal__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #202A44;
+}
+
+.review-modal__close {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.review-modal__close-icon--desktop {
+    display: none;
+}
+
+/* فرم و فیلدها */
+/* جلوگیری از تغییر رنگ پس‌زمینه اینپوت هنگام انتخاب پیشنهادات مرورگر (Autofill) */
+.review-modal__input:-webkit-autofill,
+.review-modal__input:-webkit-autofill:hover,
+.review-modal__input:-webkit-autofill:focus,
+.review-modal__input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 100px #ffffff inset !important;
+    -webkit-text-fill-color: #202A44 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.review-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.review-modal__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #EEEEF0;
+    border-radius: 14px;
+    padding: 0 14px;
+    height: 48px;
+    transition: border-color 0.2s ease;
+}
+
+.review-modal__field--textarea {
+    height: auto;
+    align-items: flex-start;
+    padding: 12px 14px;
+}
+
+.review-modal__field-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+.review-modal__input,
+.review-modal__textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #202A44;
+    text-align: right;
+    outline: none;
+}
+
+.review-modal__input::placeholder,
+.review-modal__textarea::placeholder {
+    color: #6484A8;
+}
+
+.review-modal__textarea {
+    resize: none;
+    line-height: 1.7;
+}
+
+/* بخش امتیاز ستاره‌ای */
+.review-modal__rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.review-modal__rating-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #202A44;
+}
+
+.review-modal__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    direction: ltr;
+}
+
+.review-modal__star {
+    background: transparent;
+    border: none;
+    padding: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.review-modal__star:active {
+    transform: scale(0.9);
+}
+
+.review-modal__star svg path {
+    fill: transparent;
+    stroke: #202A44;
+    transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+/* حالت فعال / هاور ستاره‌ها مطابق تصویر دسکتاپ */
+.review-modal__star--active svg path,
+.review-modal__star--hovered svg path {
+    fill: #F4EB6C;
+    stroke: #F4EB6C;
+}
+
+/* دکمه ثبت */
+.review-modal__submit {
+    width: 100%;
+    height: 46px;
+    background-color: #2D255B;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.review-modal__submit:hover {
+    background-color: #3B3175;
+}
+
+
+/* =========================================
+   توست سبد خرید (موبایل: وسط صفحه | دسکتاپ: پایین چپ)
+   ========================================= */
+.cart-toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.95);
+    width: calc(100% - 32px);
+    max-width: 390px;
+    z-index: 100001;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1.5px solid #00D23A;
+    background-color: #EDFFF0;
+    color: #008A27;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s;
+}
+
+.cart-toast--show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) scale(1);
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+.cart-toast__main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.cart-toast__icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #00A832;
+}
+
+.cart-toast__content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.cart-toast__title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #008A27;
+}
+
+.cart-toast__subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #009E2D;
+}
+
+.cart-toast__close {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #008A27;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.cart-toast__close:hover {
+    opacity: 1;
+}
+
+.cart-toast__close:active {
+    transform: scale(0.9);
+}
+
+/* =========================================
+   10. واکنش‌گرایی دسکتاپ (Desktop >= 992px)
+   ========================================= */
+/* Start Desktop Response */
+@media (min-width: 1024px) {
+    .product {
+        margin-top: 36px;
+    }
+
+    /* بخش محصول دو ستونه */
+    .product__layout {
+        display: grid;
+        grid-template-columns: 1fr 440px;
+        gap: 32px;
+        align-items: start;
+        margin-top: 12px;
+    }
+
+    /* در دسکتاپ تصاویر کوچک زیر عکس اصلی قرار می‌گیرند */
+    .gallery {
+        flex-direction: column;
+    }
+
+    .gallery__main {
+        width: 100%;
+        min-height: 440px;
+        padding: 28px;
+    }
+
+    .gallery__main-img {
+        width: auto;
+        max-width: 250px;
+        max-height: 360px;
+    }
+
+    .gallery__thumbs {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .gallery__thumb {
+        flex: 1;
+        height: 92px;
+    }
+
+    .gallery__thumb img {
+        width: 55px;
+        height: 70px;
+    }
+
+    /* عنوان و قیمت در یک ردیف */
+    .product__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+    }
+
+    .product__title {
+        font-size: 20px;
+    }
+
+    .product__desktop-price {
+        display: block;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--color-navy);
+    }
+
+    .product__desktop-price small {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--color-text-muted);
+    }
+
+    /* نمایش انتخاب‌گر برند و مدل دسکتاپ */
+    .device-mobile {
+        display: none;
+    }
+
+    .device-desktop {
+        display: block;
+    }
+
+    .device-desktop__label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #202A44;
+        margin-bottom: 12px;
+    }
+
+    .device-desktop__selects {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .device-desktop__select {
+        outline: none;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: #ffffff;
+        font-size: 13px;
+        color: var(--color-navy);
+    }
+
+    /* دکمه افزودن به سبد خرید دسکتاپ */
+    .product__desktop-actions {
+        flex-direction: row;
+    }
+
+    .product__price-control {
+        width: auto;
+    }
+
+    .product__desktop-actions .mobile__price {
+        display: none;
+    }
+
+    .qty-control {
+        width: 123px;
+        height: 50px;
+    }
+
+    .product__add-btn {
+        flex: 1;
+        height: 50px;
+    }
+
+    /* تب‌ها در دسکتاپ */
+    .product-tabs__nav {
+        justify-content: flex-start;
+        gap: 32px;
+        width: max-content;
+    }
+
+    .product-tabs__btn {
+        flex: unset;
+    }
+
+    /* مخفی کردن نوار پایین موبایل در دسکتاپ */
+    .sticky-bar {
+        display: none;
+    }
+
+    .reviews {
+        display: grid;
+        grid-template-columns: 1fr 385px;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .reviews__cta {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        gap: 16px;
+    }
+
+    .reviews__cta-info {}
+
+    .reviews__cta-text {
+        font-size: 12px;
+    }
+
+    .reviews__cta-btn {
+        width: 100%;
+        height: 44px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .reviews__cta-btn-label {
+        display: inline;
+        /* نمایش متن «ثبت نظر» در دسکتاپ */
+    }
+
+
+    .device-mobile,
+    .product-device-sidebar {
+        display: none;
+    }
+
+    .device-desktop {
+        display: block;
+    }
+
+    .device-desktop__dropdowns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .custom-select {
+        position: relative;
+        width: 100%;
+    }
+
+    .custom-select__trigger {
+        width: 100%;
+        height: 44px;
+        padding: 0 14px;
+        background-color: #ffffff;
+        border: 1px solid #EEEEF0;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #34446E;
+        cursor: pointer;
+    }
+
+    .custom-select__value--placeholder {
+        color: #6484A8;
+    }
+
+    .custom-select__arrow {
+        color: #6484A8;
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+    }
+
+    .custom-select--open .custom-select__arrow {
+        transform: rotate(180deg);
+        color: #2D255B;
+    }
+
+    .custom-select__panel {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        background-color: #ffffff;
+        border: 1px solid #F1F2F6;
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 12px 32px rgba(45, 37, 91, 0.1);
+        z-index: 40;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    .custom-select--open .custom-select__panel {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .custom-select__search {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #EEEEF0;
+        border-radius: 10px;
+        padding: 0 12px;
+        height: 38px;
+        margin-bottom: 12px;
+        background-color: #ffffff;
+    }
+
+    .custom-select__input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 12px;
+        color: #34446E;
+    }
+
+    .custom-select__input::placeholder {
+        color: #6484A8;
+    }
+
+    .custom-select__search-icon {
+        color: #6484A8;
+        flex-shrink: 0;
+    }
+
+    .custom-select__list {
+        max-height: 205px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding-left: 12px;
+        scrollbar-width: thin;
+        scrollbar-color: #2D255B #EEEEF0;
+    }
+
+    .custom-select__list::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .custom-select__list::-webkit-scrollbar-track {
+        background: #EEEEF0;
+        border-radius: 99px;
+    }
+
+    .custom-select__list::-webkit-scrollbar-thumb {
+        background: #2D255B;
+        border-radius: 99px;
+    }
+
+    .custom-select__option {
+        display: flex;
+        align-items: center;
+        /* justify-content: flex-end; */
+        gap: 10px;
+        cursor: pointer;
+        padding: 2px 4px;
+        user-select: none;
+    }
+
+    .custom-select__option[hidden] {
+        display: none;
+    }
+
+    .custom-select__option-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #34446E;
+        direction: ltr;
+        text-align: right;
+    }
+
+    .custom-select__checkbox {
+        width: 18px;
+        height: 18px;
+        border-radius: 50px;
+        border: 1px solid #E5E7EB;
+        background-color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .custom-select__checkbox svg {
+        opacity: 0;
+        transform: scale(0.6);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .custom-select__option--selected .custom-select__checkbox {
+        background-color: #2D255B;
+        border-color: #2D255B;
+    }
+
+    .custom-select__option--selected .custom-select__checkbox svg {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .review-modal {
+        align-items: center;
+        padding: 20px;
+    }
+
+    .review-modal__dialog {
+        max-width: 430px;
+        border-radius: 22px;
+        padding: 24px 22px;
+        transform: scale(0.94);
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .review-modal--open .review-modal__dialog {
+        transform: scale(1);
+    }
+
+    .review-modal__handle,
+    .review-modal__badge,
+    .review-modal__close-icon--mobile {
+        display: none;
+    }
+
+    .review-modal__close-icon--desktop {
+        display: block;
+    }
+
+    .review-modal__rating-label {
+        font-size: 13px;
+    }
+
+    .cart-toast {
+        top: auto;
+        bottom: 24px;
+        left: 24px;
+        width: max-content;
+        min-width: 340px;
+        max-width: 420px;
+        padding: 14px 20px;
+        transform: translateX(-120%);
+    }
+
+    .cart-toast--show {
+        transform: translateX(0);
+    }
+
+    .cart-toast__title {
+        font-size: 15px;
+    }
+
+    .cart-toast__subtitle {
+        font-size: 13px;
+    }
+}
+
+/* End Desktop Response */
