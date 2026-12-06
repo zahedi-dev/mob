@@ -130,3 +130,18 @@ body {
         width: 85%
     }
 }
+
+p:focus,
+p:active,
+div:active,
+div:focus,
+button:active,
+button:focus,
+a:active,
+a:focus,
+span:active,
+span:focus,
+label:active,
+label:focus {
+    -webkit-tap-highlight-color: transparent
+}

@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
     <link rel="stylesheet" href="./assets/css/config.css" />
     <link rel="stylesheet" href="./assets/css/header.css" />
-    <link rel="stylesheet" href="./assets/css/bottom-nav.css" />
     <link rel="stylesheet" href="./assets/css/card-products.css" />
     <link rel="stylesheet" href="./assets/css/footer.css" />
     <link rel="stylesheet" href="./assets/css/public.css" />
@@ -170,7 +169,7 @@
                 </nav>
             </div>
             <!-- بخش اصلی محصول -->
-            <article class="product">
+            <article class="product" data-product-id="2002">
                 <div class="product__layout">
                     <!-- ستون اطلاعات و انتخاب ویژگی‌های محصول -->
                     <div class="product__info">
@@ -187,75 +186,75 @@
                             <input type="hidden" name="selected_model" id="hiddenModelInput" value="">
 
                             <!-- انتخاب مدل گوشی (نمای موبایل) -->
-                            <div class="device-mobile">
-                                <span class="device-mobile__label">مدل گوشی</span>
-                                <div class="device-mobile__bar" id="mobileDeviceTrigger" role="button" tabindex="0">
-                                    <span class="device-mobile__selected" id="selectedDeviceText">
-                                        برند، مدل گوشی را انتخاب کنید
-                                    </span>
-                                    <button type="button" class="device-mobile__change-btn" id="changeDeviceBtn">
-                                        انتخاب
-                                    </button>
+                            <div class="device-mobile is-hidden" id="deviceMobileBox">
+                                <div class="device-mobile__inner">
+                                    <span class="device-mobile__label">مدل گوشی</span>
+                                    <div class="device-mobile__bar" id="mobileDeviceTrigger" role="button" tabindex="0">
+                                        <span class="device-mobile__selected" id="selectedDeviceText">
+                                            برند، مدل گوشی را انتخاب کنید
+                                        </span>
+                                        <button type="button" class="device-mobile__change-btn" id="changeDeviceBtn">
+                                            ویرایش
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 
                             <!-- انتخاب برند و مدل گوشی (نمای دسکتاپ) -->
                             <div class="device-desktop">
-                                <label class="device-desktop__label">برند، مدل گوشی را انتخاب کنید.</label>
-                                <div class="device-desktop__dropdowns">
-                                    <!-- دراپ‌داون ۱: برند گوشی (سمت راست) -->
-                                    <div class="custom-select" id="brandDropdown">
-                                        <button type="button" class="custom-select__trigger" aria-expanded="false">
-                                            <span class="custom-select__value custom-select__value--placeholder"
-                                                id="desktopBrandLabel">برند گوشی</span>
-                                            <svg class="custom-select__arrow" width="14" height="8" viewBox="0 0 14 8"
-                                                fill="none">
-                                                <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.8"
-                                                    stroke-linecap="round" stroke-linejoin="round" />
-                                            </svg>
-                                        </button>
-                                        <div class="custom-select__panel">
-                                            <div class="custom-select__search">
-                                                <input type="text" class="custom-select__input"
-                                                    placeholder="جستجو برند گوشی" aria-label="جستجو برند گوشی">
-                                                <svg class="custom-select__search-icon" width="18" height="18"
-                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="1.8">
-                                                    <circle cx="11" cy="11" r="7"></circle>
-                                                    <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                                <div class="device-desktop__inner">
+                                    <label class="device-desktop__label">برند، مدل گوشی را انتخاب کنید.</label>
+                                    <div class="device-desktop__dropdowns">
+                                        <!-- دراپ‌داون ۱: برند گوشی -->
+                                        <div class="custom-select" id="brandDropdown">
+                                            <button type="button" class="custom-select__trigger" aria-expanded="false">
+                                                <span class="custom-select__value custom-select__value--placeholder"
+                                                    id="desktopBrandLabel">برند گوشی</span>
+                                                <svg class="custom-select__arrow" width="14" height="8"
+                                                    viewBox="0 0 14 8" fill="none">
+                                                    <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.8"
+                                                        stroke-linecap="round" stroke-linejoin="round" />
                                                 </svg>
+                                            </button>
+                                            <div class="custom-select__panel">
+                                                <div class="custom-select__search">
+                                                    <input type="text" class="custom-select__input"
+                                                        placeholder="جستجو برند گوشی" aria-label="جستجو برند گوشی">
+                                                    <svg class="custom-select__search-icon" width="18" height="18"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="1.8">
+                                                        <circle cx="11" cy="11" r="7"></circle>
+                                                        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                                                    </svg>
+                                                </div>
+                                                <ul class="custom-select__list" id="desktopBrandList"></ul>
                                             </div>
-                                            <ul class="custom-select__list" id="desktopBrandList">
-                                                <!-- آیتم‌ها با JS از روی لیست PHP پایین همگام می‌شوند -->
-                                            </ul>
                                         </div>
-                                    </div>
 
-                                    <!-- دراپ‌داون ۲: مدل گوشی (سمت چپ) -->
-                                    <div class="custom-select" id="modelDropdown">
-                                        <button type="button" class="custom-select__trigger" aria-expanded="false">
-                                            <span class="custom-select__value custom-select__value--placeholder"
-                                                id="desktopModelLabel">مدل گوشی</span>
-                                            <svg class="custom-select__arrow" width="14" height="8" viewBox="0 0 14 8"
-                                                fill="none">
-                                                <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.8"
-                                                    stroke-linecap="round" stroke-linejoin="round" />
-                                            </svg>
-                                        </button>
-                                        <div class="custom-select__panel">
-                                            <div class="custom-select__search">
-                                                <input type="text" class="custom-select__input"
-                                                    placeholder="جستجو مدل گوشی" aria-label="جستجو مدل گوشی">
-                                                <svg class="custom-select__search-icon" width="18" height="18"
-                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="1.8">
-                                                    <circle cx="11" cy="11" r="7"></circle>
-                                                    <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                                        <!-- دراپ‌داون ۲: مدل گوشی -->
+                                        <div class="custom-select" id="modelDropdown">
+                                            <button type="button" class="custom-select__trigger" aria-expanded="false">
+                                                <span class="custom-select__value custom-select__value--placeholder"
+                                                    id="desktopModelLabel">مدل گوشی</span>
+                                                <svg class="custom-select__arrow" width="14" height="8"
+                                                    viewBox="0 0 14 8" fill="none">
+                                                    <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.8"
+                                                        stroke-linecap="round" stroke-linejoin="round" />
                                                 </svg>
+                                            </button>
+                                            <div class="custom-select__panel">
+                                                <div class="custom-select__search">
+                                                    <input type="text" class="custom-select__input"
+                                                        placeholder="جستجو مدل گوشی" aria-label="جستجو مدل گوشی">
+                                                    <svg class="custom-select__search-icon" width="18" height="18"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="1.8">
+                                                        <circle cx="11" cy="11" r="7"></circle>
+                                                        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                                                    </svg>
+                                                </div>
+                                                <ul class="custom-select__list" id="desktopModelList"></ul>
                                             </div>
-                                            <ul class="custom-select__list" id="desktopModelList">
-                                                <!-- آیتم‌ها با JS از روی لیست PHP پایین همگام می‌شوند -->
-                                            </ul>
                                         </div>
                                     </div>
                                 </div>
@@ -345,43 +344,38 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="product__out-of-stock-box" id="outOfStockBox" hidden>
+                                متاسفانه فعلا برای گوشی شما قابی موجود نیست :(
+                            </div>
                         </div>
 
                         <!-- دکمه افزودن به سبد خرید (مخصوص نمای دسکتاپ) -->
-                        <div class="product__desktop-actions">
-                            <div class="product__price-control">
-                                <span class="mobile__price">198،000 تومان</span>
-                                <div class="qty-control">
-                                    <button type="button" class="qty-control__btn" id="qtyPlus"
-                                        aria-label="افزایش تعداد">
-                                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path
-                                                d="M9.33333 3.66667H5.66667V0H3.66667V3.66667H0V5.66667H3.66667V9.33333H5.66667V5.66667H9.33333V3.66667Z"
-                                                fill="white" />
-                                        </svg>
-                                    </button>
-                                    <span class="qty-control__value" id="qtyValue">۱</span>
-                                    <button type="button" class="qty-control__btn" id="qtyMinus"
-                                        aria-label="کاهش یا حذف">
-                                        <svg width="12" height="15" viewBox="0 0 12 15" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path
-                                                d="M2.69056 2.66667H0.666667C0.298477 2.66667 0 2.96514 0 3.33333C0 3.70152 0.298477 4 0.666667 4V11.3333C0.666667 13.1743 2.15905 14.6667 4 14.6667H7.92847C9.7578 14.6667 11.2453 13.1924 11.2617 11.3631L11.3274 4H11.3333C11.7015 4 12 3.70152 12 3.33333C12 2.96514 11.7015 2.66667 11.3333 2.66667H9.30945C9.10642 1.10924 7.63786 0 6 0C4.36214 0 2.89358 1.10924 2.69056 2.66667ZM4.04945 2.66667H7.95056C7.75693 1.94509 7.01084 1.33333 6 1.33333C4.98916 1.33333 4.24307 1.94509 4.04945 2.66667ZM9.99402 4H2V11.3333C2 12.4379 2.89543 13.3333 4 13.3333H7.92847C9.02607 13.3333 9.91859 12.4487 9.92839 11.3512L9.99402 4ZM4.66667 5.33333C5.03486 5.33333 5.33333 5.63181 5.33333 6V11.3333C5.33333 11.7015 5.03486 12 4.66667 12C4.29848 12 4 11.7015 4 11.3333V6C4 5.63181 4.29848 5.33333 4.66667 5.33333ZM7.33333 5.33333C7.70152 5.33333 8 5.63181 8 6V11.3333C8 11.7015 7.70152 12 7.33333 12C6.96514 12 6.66667 11.7015 6.66667 11.3333V6C6.66667 5.63181 6.96514 5.33333 7.33333 5.33333Z"
-                                                fill-rule="evenodd" clip-rule="evenodd" fill="white" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                            <button type="button" class="btn-primary product__add-btn">افزودن به سبد خرید</button>
+                        <div class="product__desktop-actions is-hidden">
+                            <button type="button" class="btn-primary product__add-btn" id="desktopAddToCartBtn"
+                                data-in-cart="false">
+                                <span class="btn-label-swap">
+                                    <span class="btn-label-swap__text btn-label-swap__text--default">افزودن به سبد
+                                        خرید</span>
+                                    <span class="btn-label-swap__text btn-label-swap__text--added">مشاهده سبد
+                                        خرید</span>
+                                </span>
+                            </button>
                         </div>
+
+                        <button type="button" class="btn-primary product__notify-btn" id="notifyStockBtn" hidden>
+                            موجود شد خبرم کن!
+                        </button>
                     </div>
                     <!-- ستون گالری تصاویر -->
                     <div class="product__gallery gallery">
                         <div class="gallery__main">
-                            <img src="./assets/img/product/1.png" alt="قاب چهارخونه دخترانه کد ۲۰۰۲ صورتی"
-                                class="gallery__main-img" id="mainProductImg" width="500" height="600">
-                            <a href="#" class="gallery__copy-btn">
+                            <!-- اسلایدها به صورت خودکار توسط JS از روی لیست تامبنیل‌ها ساخته می‌شوند -->
+                            <div class="swiper productMainSwiper" id="productMainSwiper">
+                                <div class="swiper-wrapper" id="productMainWrapper"></div>
+                            </div>
+
+                            <a href="#" class="gallery__copy-btn" aria-label="کپی لینک محصول">
                                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path
@@ -414,8 +408,29 @@
                                 aria-label="نمای آبی پاستلی">
                                 <img src="./assets/img/product/1.png" alt="نمای چهارم قاب آبی" width="20" height="40">
                             </button>
+                            <button type="button" class="gallery__thumb" data-img="./assets/img/product/1.png"
+                                aria-label="نمای آبی پاستلی">
+                                <img src="./assets/img/product/1.png" alt="نمای چهارم قاب آبی" width="20" height="40">
+                            </button>
+                            <button type="button" class="gallery__thumb" data-img="./assets/img/product/1.png"
+                                aria-label="نمای آبی پاستلی">
+                                <img src="./assets/img/product/1.png" alt="نمای چهارم قاب آبی" width="20" height="40">
+                            </button>
+                            <button type="button" class="gallery__thumb" data-img="./assets/img/product/1.png"
+                                aria-label="نمای آبی پاستلی">
+                                <img src="./assets/img/product/1.png" alt="نمای چهارم قاب آبی" width="20" height="40">
+                            </button>
+                            <button type="button" class="gallery__thumb" data-img="./assets/img/product/1.png"
+                                aria-label="نمای آبی پاستلی">
+                                <img src="./assets/img/product/1.png" alt="نمای چهارم قاب آبی" width="20" height="40">
+                            </button>
+                            <button type="button" class="gallery__thumb" data-img="./assets/img/product/1.png"
+                                aria-label="نمای آبی پاستلی">
+                                <img src="./assets/img/product/1.png" alt="نمای چهارم قاب آبی" width="20" height="40">
+                            </button>
                         </div>
                     </div>
+
                 </div>
             </article>
 
@@ -554,10 +569,10 @@
                         <!-- لیست کارت‌های نظرات (در دسکتاپ سمت راست قرار می‌گیرد) -->
                         <div class="reviews__list">
                             <!-- کارت نظر ۱ -->
-                            <article class="review-card">
+                            <article class="review-card" data-review-id="101" data-rating="3">
                                 <div class="review-card__header">
                                     <div class="review-card__avatar" aria-hidden="true">
-                                        <svg width="18" height="22" viewBox="0 0 18 22" fill="none"
+                                         <svg width="18" height="22" viewBox="0 0 18 22" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path
                                                 d="M8.75013 0C6.12678 0 4.00013 2.12665 4.00013 4.75C4.00013 7.37335 6.12678 9.5 8.75013 9.5C11.3735 9.5 13.5001 7.37335 13.5001 4.75C13.5001 2.12665 11.3735 0 8.75013 0ZM5.50013 4.75C5.50013 2.95507 6.95521 1.5 8.75013 1.5C10.5451 1.5 12.0001 2.95507 12.0001 4.75C12.0001 6.54493 10.5451 8 8.75013 8C6.95521 8 5.50013 6.54493 5.50013 4.75Z"
@@ -567,14 +582,19 @@
                                                 fill-rule="evenodd" clip-rule="evenodd" fill="#6484A8" />
                                         </svg>
                                     </div>
-                                    <h3 class="review-card__author">کاربر قاب موب</h3>
+                                    <div class="review-card__author-wrap">
+                                        <h3 class="review-card__author">کاربر قاب موب</h3>
+                                        <div class="review-card__rating" aria-label="امتیاز کاربر"></div>
+                                    </div>
                                 </div>
                                 <p class="review-card__text">
                                     اول بابت کیفیتش شک داشتم، ولی وقتی به دستم رسید واقعاً راضی بودم.
                                 </p>
                                 <div class="review-card__actions">
+                                    <!-- دکمه دیس‌لایک (در PHP اگر تعداد > 0 بود عدد را چاپ کنید) -->
                                     <button type="button" class="review-card__vote-btn" data-vote="dislike"
-                                        aria-label="نپسندیدن نظر" aria-pressed="false">
+                                        data-count="0" aria-label="نپسندیدن نظر" aria-pressed="false">
+                                        <span class="review-card__vote-count"></span>
                                         <svg width="17" height="18" viewBox="0 0 17 18" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path
@@ -582,8 +602,11 @@
                                                 fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
                                         </svg>
                                     </button>
-                                    <button type="button" class="review-card__vote-btn" data-vote="like"
+
+                                    <!-- دکمه لایک -->
+                                    <button type="button" class="review-card__vote-btn" data-vote="like" data-count="3"
                                         aria-label="پسندیدن نظر" aria-pressed="false">
+                                        <span class="review-card__vote-count">۳</span>
                                         <svg width="17" height="18" viewBox="0 0 17 18" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path
@@ -595,10 +618,10 @@
                             </article>
 
                             <!-- کارت نظر ۲ -->
-                            <article class="review-card">
+                            <article class="review-card" data-review-id="102" data-rating="5">
                                 <div class="review-card__header">
                                     <div class="review-card__avatar" aria-hidden="true">
-                                        <svg width="18" height="22" viewBox="0 0 18 22" fill="none"
+                                         <svg width="18" height="22" viewBox="0 0 18 22" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path
                                                 d="M8.75013 0C6.12678 0 4.00013 2.12665 4.00013 4.75C4.00013 7.37335 6.12678 9.5 8.75013 9.5C11.3735 9.5 13.5001 7.37335 13.5001 4.75C13.5001 2.12665 11.3735 0 8.75013 0ZM5.50013 4.75C5.50013 2.95507 6.95521 1.5 8.75013 1.5C10.5451 1.5 12.0001 2.95507 12.0001 4.75C12.0001 6.54493 10.5451 8 8.75013 8C6.95521 8 5.50013 6.54493 5.50013 4.75Z"
@@ -608,15 +631,19 @@
                                                 fill-rule="evenodd" clip-rule="evenodd" fill="#6484A8" />
                                         </svg>
                                     </div>
-                                    <h3 class="review-card__author">مهسا</h3>
+                                    <div class="review-card__author-wrap">
+            <h3 class="review-card__author">کاربر قاب موب</h3>
+            <div class="review-card__rating" aria-label="امتیاز کاربر"></div>
+        </div>
                                 </div>
                                 <p class="review-card__text">
-                                    کیفیت قاب خیلی خوبه، رنگش دقیقاً مطابق عکس بود و گوشی رو خیلی خوش‌دست‌تر کرده
+                                    اول بابت کیفیتش شک داشتم، ولی وقتی به دستم رسید واقعاً راضی بودم.
                                 </p>
                                 <div class="review-card__actions">
-
+                                    <!-- دکمه دیس‌لایک (در PHP اگر تعداد > 0 بود عدد را چاپ کنید) -->
                                     <button type="button" class="review-card__vote-btn" data-vote="dislike"
-                                        aria-label="نپسندیدن نظر" aria-pressed="false">
+                                        data-count="0" aria-label="نپسندیدن نظر" aria-pressed="false">
+                                        <span class="review-card__vote-count"></span>
                                         <svg width="17" height="18" viewBox="0 0 17 18" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path
@@ -625,8 +652,10 @@
                                         </svg>
                                     </button>
 
-                                    <button type="button" class="review-card__vote-btn" data-vote="like"
+                                    <!-- دکمه لایک -->
+                                    <button type="button" class="review-card__vote-btn" data-vote="like" data-count="3"
                                         aria-label="پسندیدن نظر" aria-pressed="false">
+                                        <span class="review-card__vote-count">۳</span>
                                         <svg width="17" height="18" viewBox="0 0 17 18" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path
@@ -809,80 +838,6 @@
         </div>
     </footer>
 
-    <nav class="nav__mobile--items">
-        <a class="nav__mobile--item" href="#">
-            <div class="nav__mobile--icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M9 17.25C8.58579 17.25 8.25 17.5858 8.25 18C8.25 18.4142 8.58579 18.75 9 18.75H15C15.4142 18.75 15.75 18.4142 15.75 18C15.75 17.5858 15.4142 17.25 15 17.25H9Z"
-                        fill="#1C274C" />
-                    <path
-                        d="M12 1.25C11.2919 1.25 10.6485 1.45282 9.95055 1.79224C9.27585 2.12035 8.49642 2.60409 7.52286 3.20832L5.45628 4.4909C4.53509 5.06261 3.79744 5.5204 3.2289 5.95581C2.64015 6.40669 2.18795 6.86589 1.86131 7.46263C1.53535 8.05812 1.38857 8.69174 1.31819 9.4407C1.24999 10.1665 1.24999 11.0541 1.25 12.1672V13.7799C1.24999 15.6837 1.24998 17.1866 1.4027 18.3616C1.55937 19.567 1.88856 20.5401 2.63236 21.3094C3.37958 22.0824 4.33046 22.4277 5.50761 22.5914C6.64849 22.75 8.10556 22.75 9.94185 22.75H14.0581C15.8944 22.75 17.3515 22.75 18.4924 22.5914C19.6695 22.4277 20.6204 22.0824 21.3676 21.3094C22.1114 20.5401 22.4406 19.567 22.5973 18.3616C22.75 17.1866 22.75 15.6838 22.75 13.7799V12.1672C22.75 11.0541 22.75 10.1665 22.6818 9.4407C22.6114 8.69174 22.4646 8.05812 22.1387 7.46263C21.8121 6.86589 21.3599 6.40669 20.7711 5.95581C20.2026 5.5204 19.4649 5.06262 18.5437 4.49091L16.4771 3.20831C15.5036 2.60409 14.7241 2.12034 14.0494 1.79224C13.3515 1.45282 12.7081 1.25 12 1.25ZM8.27953 4.50412C9.29529 3.87371 10.0095 3.43153 10.6065 3.1412C11.1882 2.85833 11.6002 2.75 12 2.75C12.3998 2.75 12.8118 2.85833 13.3935 3.14119C13.9905 3.43153 14.7047 3.87371 15.7205 4.50412L17.7205 5.74537C18.6813 6.34169 19.3559 6.76135 19.8591 7.1467C20.3487 7.52164 20.6303 7.83106 20.8229 8.18285C21.0162 8.53589 21.129 8.94865 21.1884 9.58104C21.2492 10.2286 21.25 11.0458 21.25 12.2039V13.725C21.25 15.6959 21.2485 17.1012 21.1098 18.1683C20.9736 19.2163 20.717 19.8244 20.2892 20.2669C19.8649 20.7058 19.2871 20.9664 18.2858 21.1057C17.2602 21.2483 15.9075 21.25 14 21.25H10C8.09247 21.25 6.73983 21.2483 5.71422 21.1057C4.71286 20.9664 4.13514 20.7058 3.71079 20.2669C3.28301 19.8244 3.02642 19.2163 2.89019 18.1683C2.75149 17.1012 2.75 15.6959 2.75 13.725V12.2039C2.75 11.0458 2.75076 10.2286 2.81161 9.58104C2.87103 8.94865 2.98385 8.53589 3.17709 8.18285C3.36965 7.83106 3.65133 7.52164 4.14092 7.1467C4.6441 6.76135 5.31869 6.34169 6.27953 5.74537L8.27953 4.50412Z"
-                        fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                </svg>
-            </div>
-            <span>خانه</span>
-        </a>
-        <a class="nav__mobile--item" href="#">
-            <div class="nav__mobile--icon"></div>
-            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                    d="M15.698 1.06708e-06C14.7995 -2.73648e-05 14.0503 -5.10737e-05 13.4555 0.0799144C12.8277 0.164319 12.2609 0.34999 11.8055 0.80546C11.35 1.26093 11.1643 1.82773 11.0799 2.45552C10.9999 3.0503 11 3.79951 11 4.69798V4.802C11 5.70047 10.9999 6.44971 11.0799 7.04448C11.1643 7.67228 11.35 8.23908 11.8055 8.69455C12.2609 9.15002 12.8277 9.33569 13.4555 9.42009C14.0503 9.50006 14.7995 9.50003 15.698 9.5H15.802C16.7005 9.50003 17.4497 9.50006 18.0445 9.42009C18.6723 9.33569 19.2391 9.15002 19.6945 8.69455C20.15 8.23908 20.3357 7.67228 20.4201 7.04448C20.5001 6.4497 20.5 5.70048 20.5 4.802V4.69801C20.5 3.79953 20.5001 3.05031 20.4201 2.45552C20.3357 1.82773 20.15 1.26093 19.6945 0.80546C19.2391 0.34999 18.6723 0.164319 18.0445 0.0799144C17.4497 -5.10737e-05 16.7005 -2.73648e-05 15.802 1.06708e-06H15.698ZM12.8661 1.86612C12.9964 1.7358 13.1939 1.62858 13.6554 1.56654C14.1384 1.5016 14.786 1.5 15.75 1.5C16.714 1.5 17.3616 1.5016 17.8446 1.56654C18.3061 1.62858 18.5036 1.7358 18.6339 1.86612C18.7642 1.99644 18.8714 2.19393 18.9335 2.6554C18.9984 3.13843 19 3.78599 19 4.75C19 5.71401 18.9984 6.36157 18.9335 6.84461C18.8714 7.30607 18.7642 7.50357 18.6339 7.63389C18.5036 7.7642 18.3061 7.87143 17.8446 7.93347C17.3616 7.99841 16.714 8 15.75 8C14.786 8 14.1384 7.99841 13.6554 7.93347C13.1939 7.87143 12.9964 7.7642 12.8661 7.63389C12.7358 7.50357 12.6286 7.30607 12.5665 6.84461C12.5016 6.36157 12.5 5.71401 12.5 4.75C12.5 3.78599 12.5016 3.13843 12.5665 2.6554C12.6286 2.19393 12.7358 1.99644 12.8661 1.86612Z"
-                    fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                <path
-                    d="M4.69801 11C3.79954 11 3.0503 10.9999 2.45552 11.0799C1.82773 11.1643 1.26093 11.35 0.80546 11.8055C0.34999 12.2609 0.164319 12.8277 0.0799144 13.4555C-5.10737e-05 14.0503 -2.73648e-05 14.7995 1.06708e-06 15.698V15.802C-2.73648e-05 16.7005 -5.10737e-05 17.4497 0.0799144 18.0445C0.164319 18.6723 0.34999 19.2391 0.80546 19.6945C1.26093 20.15 1.82773 20.3357 2.45552 20.4201C3.05031 20.5001 3.79953 20.5 4.69801 20.5H4.802C5.70048 20.5 6.4497 20.5001 7.04448 20.4201C7.67228 20.3357 8.23908 20.15 8.69455 19.6945C9.15002 19.2391 9.33569 18.6723 9.42009 18.0445C9.50006 17.4497 9.50003 16.7005 9.5 15.802V15.698C9.50003 14.7995 9.50006 14.0503 9.42009 13.4555C9.33569 12.8277 9.15002 12.2609 8.69455 11.8055C8.23908 11.35 7.67228 11.1643 7.04448 11.0799C6.44971 10.9999 5.7005 11 4.80203 11H4.69801ZM1.86612 12.8661C1.99644 12.7358 2.19393 12.6286 2.6554 12.5665C3.13843 12.5016 3.78599 12.5 4.75 12.5C5.71401 12.5 6.36157 12.5016 6.84461 12.5665C7.30607 12.6286 7.50357 12.7358 7.63389 12.8661C7.7642 12.9964 7.87143 13.1939 7.93347 13.6554C7.99841 14.1384 8 14.786 8 15.75C8 16.714 7.99841 17.3616 7.93347 17.8446C7.87143 18.3061 7.7642 18.5036 7.63389 18.6339C7.50357 18.7642 7.30607 18.8714 6.84461 18.9335C6.36157 18.9984 5.71401 19 4.75 19C3.78599 19 3.13843 18.9984 2.6554 18.9335C2.19393 18.8714 1.99644 18.7642 1.86612 18.6339C1.7358 18.5036 1.62858 18.3061 1.56654 17.8446C1.5016 17.3616 1.5 16.714 1.5 15.75C1.5 14.786 1.5016 14.1384 1.56654 13.6554C1.62858 13.1939 1.7358 12.9964 1.86612 12.8661Z"
-                    fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                <path
-                    d="M3.15172e-06 4.75C3.15172e-06 2.12665 2.12665 3.15172e-06 4.75 3.15172e-06C7.37336 3.15172e-06 9.5 2.12665 9.5 4.75C9.5 7.37336 7.37336 9.5 4.75 9.5C2.12665 9.5 3.15172e-06 7.37336 3.15172e-06 4.75ZM4.75 1.5C2.95508 1.5 1.5 2.95508 1.5 4.75C1.5 6.54493 2.95508 8 4.75 8C6.54493 8 8 6.54493 8 4.75C8 2.95508 6.54493 1.5 4.75 1.5Z"
-                    fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                <path
-                    d="M11 15.75C11 13.1267 13.1267 11 15.75 11C18.3734 11 20.5 13.1267 20.5 15.75C20.5 18.3734 18.3734 20.5 15.75 20.5C13.1267 20.5 11 18.3734 11 15.75ZM15.75 12.5C13.9551 12.5 12.5 13.9551 12.5 15.75C12.5 17.5449 13.9551 19 15.75 19C17.5449 19 19 17.5449 19 15.75C19 13.9551 17.5449 12.5 15.75 12.5Z"
-                    fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-            </svg>
-            </div>
-            <span>دسته بندی</span>
-        </a>
-        <a class="nav__mobile--item active" href="#">
-            <div class="nav__mobile--icon">
-                <svg width="24" height="24" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M10.8333 21.6667C9.35278 21.6667 7.95347 21.3823 6.63542 20.8135C5.31736 20.2448 4.16632 19.4684 3.18229 18.4844C2.19826 17.5003 1.42188 16.3493 0.853125 15.0312C0.284375 13.7132 0 12.3139 0 10.8333C0 9.33472 0.293403 7.92639 0.880208 6.60833C1.46701 5.29028 2.26146 4.14375 3.26354 3.16875C4.26562 2.19375 5.43472 1.42188 6.77083 0.853125C8.10695 0.284375 9.53333 0 11.05 0C12.4944 0 13.8576 0.248264 15.1396 0.744792C16.4215 1.24132 17.5455 1.92743 18.5115 2.80312C19.4774 3.67882 20.2448 4.71701 20.8135 5.91771C21.3823 7.1184 21.6667 8.41389 21.6667 9.80417C21.6667 11.8806 21.0347 13.474 19.7708 14.5844C18.5069 15.6948 16.9722 16.25 15.1667 16.25H13.1625C13 16.25 12.8872 16.2951 12.824 16.3854C12.7608 16.4757 12.7292 16.575 12.7292 16.6833C12.7292 16.9 12.8646 17.2115 13.1354 17.6177C13.4062 18.024 13.5417 18.4889 13.5417 19.0125C13.5417 19.9153 13.2934 20.5833 12.7969 21.0167C12.3003 21.45 11.6458 21.6667 10.8333 21.6667V21.6667M10.8333 10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333V10.8333M4.875 11.9167C5.34444 11.9167 5.73264 11.7632 6.03958 11.4563C6.34653 11.1493 6.5 10.7611 6.5 10.2917C6.5 9.82222 6.34653 9.43403 6.03958 9.12708C5.73264 8.82014 5.34444 8.66667 4.875 8.66667C4.40556 8.66667 4.01736 8.82014 3.71042 9.12708C3.40347 9.43403 3.25 9.82222 3.25 10.2917C3.25 10.7611 3.40347 11.1493 3.71042 11.4563C4.01736 11.7632 4.40556 11.9167 4.875 11.9167V11.9167M8.125 7.58333C8.59444 7.58333 8.98264 7.42986 9.28958 7.12292C9.59653 6.81597 9.75 6.42778 9.75 5.95833C9.75 5.48889 9.59653 5.10069 9.28958 4.79375C8.98264 4.48681 8.59444 4.33333 8.125 4.33333C7.65556 4.33333 7.26736 4.48681 6.96042 4.79375C6.65347 5.10069 6.5 5.48889 6.5 5.95833C6.5 6.42778 6.65347 6.81597 6.96042 7.12292C7.26736 7.42986 7.65556 7.58333 8.125 7.58333V7.58333M13.5417 7.58333C14.0111 7.58333 14.3993 7.42986 14.7063 7.12292C15.0132 6.81597 15.1667 6.42778 15.1667 5.95833C15.1667 5.48889 15.0132 5.10069 14.7063 4.79375C14.3993 4.48681 14.0111 4.33333 13.5417 4.33333C13.0722 4.33333 12.684 4.48681 12.3771 4.79375C12.0701 5.10069 11.9167 5.48889 11.9167 5.95833C11.9167 6.42778 12.0701 6.81597 12.3771 7.12292C12.684 7.42986 13.0722 7.58333 13.5417 7.58333V7.58333M16.7917 11.9167C17.2611 11.9167 17.6493 11.7632 17.9562 11.4563C18.2632 11.1493 18.4167 10.7611 18.4167 10.2917C18.4167 9.82222 18.2632 9.43403 17.9562 9.12708C17.6493 8.82014 17.2611 8.66667 16.7917 8.66667C16.3222 8.66667 15.934 8.82014 15.6271 9.12708C15.3201 9.43403 15.1667 9.82222 15.1667 10.2917C15.1667 10.7611 15.3201 11.1493 15.6271 11.4563C15.934 11.7632 16.3222 11.9167 16.7917 11.9167V11.9167M10.8333 19.5C10.9958 19.5 11.1267 19.4549 11.226 19.3646C11.3253 19.2743 11.375 19.1569 11.375 19.0125C11.375 18.7597 11.2396 18.4618 10.9688 18.1187C10.6979 17.7757 10.5625 17.2611 10.5625 16.575C10.5625 15.8167 10.8243 15.2118 11.3479 14.7604C11.8715 14.309 12.5125 14.0833 13.2708 14.0833H15.1667C16.3583 14.0833 17.3785 13.7358 18.2271 13.0406C19.0757 12.3455 19.5 11.2667 19.5 9.80417C19.5 7.61944 18.6649 5.80035 16.9948 4.34688C15.3247 2.8934 13.3431 2.16667 11.05 2.16667C8.59444 2.16667 6.5 3.00625 4.76667 4.68542C3.03333 6.36458 2.16667 8.41389 2.16667 10.8333C2.16667 13.2347 3.01076 15.2795 4.69896 16.9677C6.38715 18.6559 8.43194 19.5 10.8333 19.5V19.5"
-                        fill="white" />
-                </svg>
-            </div>
-            <span>ساخت قاب</span>
-        </a>
-        <a class="nav__mobile--item" href="#">
-            <div class="nav__mobile--icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M2.24876 2.29242C1.85799 2.15503 1.42984 2.36044 1.29245 2.7512C1.15507 3.14197 1.36047 3.57012 1.75124 3.7075L2.01245 3.79934C2.68006 4.03406 3.11881 4.18961 3.44165 4.34802C3.74488 4.4968 3.87855 4.61723 3.96661 4.74609C4.05687 4.87818 4.12657 5.0596 4.1659 5.42295C4.20706 5.80316 4.20808 6.29837 4.20808 7.03832V9.75996C4.20808 11.2125 4.2217 12.2598 4.35876 13.0601C4.50508 13.9144 4.79721 14.526 5.34345 15.1022C5.93731 15.7285 6.69012 16.0012 7.58636 16.1283C8.44459 16.25 9.53444 16.25 10.8801 16.25L16.2859 16.25C17.0276 16.25 17.6516 16.25 18.1566 16.1882C18.6923 16.1226 19.1809 15.9793 19.6074 15.6318C20.0339 15.2842 20.2729 14.8346 20.4453 14.3231C20.6077 13.841 20.7337 13.2299 20.8834 12.5034L21.3923 10.0341L21.3933 10.0295L21.4037 9.97723C21.5684 9.15234 21.7069 8.45845 21.7414 7.90034C21.7775 7.31414 21.7108 6.73613 21.329 6.23974C21.094 5.93432 20.7636 5.76141 20.4632 5.65583C20.1567 5.54814 19.8101 5.48584 19.4604 5.44674C18.7733 5.36993 17.9387 5.36995 17.12 5.36996L5.66788 5.36996C5.66459 5.33321 5.66104 5.29706 5.65719 5.26153C5.60346 4.76515 5.48704 4.31243 5.20507 3.89979C4.92088 3.48393 4.54304 3.21759 4.1024 3.00139C3.69032 2.79919 3.16668 2.61511 2.55016 2.39838L2.24876 2.29242ZM5.70807 6.86996H17.0888C17.9452 6.86996 18.6989 6.87096 19.2937 6.93745C19.5893 6.97049 19.8105 7.01639 19.9659 7.07101C20.0929 7.11565 20.1359 7.1521 20.1421 7.15737C20.1424 7.15759 20.142 7.15726 20.1421 7.15737C20.2035 7.23878 20.2702 7.38648 20.2442 7.80793C20.2168 8.2515 20.1003 8.84376 19.9227 9.73369L19.9223 9.73591L19.4235 12.156C19.2621 12.9389 19.1535 13.4592 19.0238 13.8441C18.9007 14.2095 18.785 14.3669 18.6598 14.469C18.5346 14.571 18.3571 14.6525 17.9744 14.6993C17.5712 14.7487 17.0397 14.75 16.2404 14.75H10.9375C9.52069 14.75 8.53763 14.7482 7.79696 14.6432C7.08214 14.5418 6.70452 14.3576 6.43198 14.0701C6.11181 13.7324 5.93913 13.4018 5.83723 12.8068C5.72607 12.1578 5.70808 11.249 5.70808 9.75996L5.70807 6.86996Z"
-                        fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                    <path
-                        d="M7.5 21.75C6.25736 21.75 5.25 20.7426 5.25 19.5C5.25 18.2573 6.25736 17.25 7.5 17.25C8.74264 17.25 9.75 18.2573 9.75 19.5C9.75 20.7426 8.74264 21.75 7.5 21.75ZM6.75 19.5C6.75 19.9142 7.08578 20.25 7.5 20.25C7.91421 20.25 8.25 19.9142 8.25 19.5C8.25 19.0857 7.91421 18.75 7.5 18.75C7.08578 18.75 6.75 19.0857 6.75 19.5Z"
-                        fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                    <path
-                        d="M16.5 21.75C15.2574 21.75 14.25 20.7427 14.25 19.5C14.25 18.2574 15.2574 17.25 16.5 17.25C17.7426 17.25 18.75 18.2574 18.75 19.5C18.75 20.7427 17.7426 21.75 16.5 21.75ZM15.75 19.5C15.75 19.9142 16.0858 20.25 16.5 20.25C16.9142 20.25 17.25 19.9142 17.25 19.5C17.25 19.0858 16.9142 18.75 16.5 18.75C16.0858 18.75 15.75 19.0858 15.75 19.5Z"
-                        fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                </svg>
-            </div>
-            <span>سبد خرید</span>
-        </a>
-        <a class="nav__mobile--item" href="#">
-            <div class="nav__mobile--icon">
-                <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M8.75013 0C6.12678 0 4.00013 2.12665 4.00013 4.75C4.00013 7.37335 6.12678 9.5 8.75013 9.5C11.3735 9.5 13.5001 7.37335 13.5001 4.75C13.5001 2.12665 11.3735 0 8.75013 0ZM5.50013 4.75C5.50013 2.95507 6.95521 1.5 8.75013 1.5C10.5451 1.5 12.0001 2.95507 12.0001 4.75C12.0001 6.54493 10.5451 8 8.75013 8C6.95521 8 5.50013 6.54493 5.50013 4.75Z"
-                        fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                    <path
-                        d="M8.75013 11C6.43658 11 4.30506 11.5259 2.72558 12.4143C1.16962 13.2896 0.000134216 14.6161 0.000134216 16.25L6.78762e-05 16.352C-0.00106187 17.5138 -0.00247979 18.972 1.27655 20.0135C1.90602 20.5261 2.78661 20.8906 3.97634 21.1315C5.1694 21.3729 6.72436 21.5 8.75013 21.5C10.7759 21.5 12.3309 21.3729 13.5239 21.1315C14.7137 20.8906 15.5943 20.5261 16.2237 20.0135C17.5027 18.972 17.5013 17.5138 17.5002 16.352L17.5001 16.25C17.5001 14.6161 16.3307 13.2896 14.7747 12.4143C13.1952 11.5259 11.0637 11 8.75013 11ZM1.50013 16.25C1.50013 15.3987 2.12151 14.4751 3.46098 13.7217C4.77693 12.9815 6.64541 12.5 8.75013 12.5C10.8549 12.5 12.7233 12.9815 14.0393 13.7217C15.3788 14.4751 16.0001 15.3987 16.0001 16.25C16.0001 17.5578 15.9598 18.294 15.2765 18.8504C14.906 19.1522 14.2866 19.4467 13.2263 19.6613C12.1694 19.8752 10.7244 20 8.75013 20C6.77591 20 5.33087 19.8752 4.27393 19.6613C3.21366 19.4467 2.59425 19.1522 2.22372 18.8504C1.54045 18.294 1.50013 17.5578 1.50013 16.25Z"
-                        fill-rule="evenodd" clip-rule="evenodd" fill="#1C274C" />
-                </svg>
-            </div>
-            <span>ورود</span>
-        </a>
-    </nav>
-
     <div class="overlay__menu"></div>
 
     <!-- باتم شیت موبایل دقیقاً با ساختار sidebar__panel و filter__data صفحه categories -->
@@ -983,42 +938,42 @@
                     </div>
                     <div class="model-search-container">
                         <div class="filters__more--content model__mobiles">
-                            <label data-brand="apple">
+                            <label data-brand="apple" data-stock="0">
                                 <input type="radio" name="product_model_radio" value="iPhone 13 pro max" hidden>
                                 <div class="checkbox"></div>
                                 iPhone 13 pro max
                             </label>
-                            <label data-brand="apple">
+                            <label data-brand="apple" data-stock="1">
                                 <input type="radio" name="product_model_radio" value="iPhone 12 Normal" hidden>
                                 <div class="checkbox"></div>
                                 iPhone 12 Normal
                             </label>
-                            <label data-brand="apple">
+                            <label data-brand="apple" data-stock="1">
                                 <input type="radio" name="product_model_radio" value="iPhone 16 pro max" hidden>
                                 <div class="checkbox"></div>
                                 iPhone 16 pro max
                             </label>
-                            <label data-brand="mi">
+                            <label data-brand="mi" data-stock="1">
                                 <input type="radio" name="product_model_radio" value="Xiaomi Test 8" hidden>
                                 <div class="checkbox"></div>
                                 Xiaomi Test 8
                             </label>
-                            <label data-brand="poco">
+                            <label data-brand="poco" data-stock="1">
                                 <input type="radio" name="product_model_radio" value="Poco X5" hidden>
                                 <div class="checkbox"></div>
                                 Poco X5
                             </label>
-                            <label data-brand="poco">
+                            <label data-brand="poco" data-stock="1">
                                 <input type="radio" name="product_model_radio" value="Poco X8 pro" hidden>
                                 <div class="checkbox"></div>
                                 Poco X8 pro
                             </label>
-                            <label data-brand="samsung">
+                            <label data-brand="samsung" data-stock="1">
                                 <input type="radio" name="product_model_radio" value="Galaxy A51" hidden>
                                 <div class="checkbox"></div>
                                 Galaxy A51
                             </label>
-                            <label data-brand="samsung">
+                            <label data-brand="samsung" data-stock="1">
                                 <input type="radio" name="product_model_radio" value="Galaxy S26" hidden>
                                 <div class="checkbox"></div>
                                 Galaxy S26
@@ -1081,8 +1036,12 @@
                 <div class="review-modal__field">
                     <span class="review-modal__field-icon" aria-hidden="true">
                         <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8.75013 0C6.12678 0 4.00013 2.12665 4.00013 4.75C4.00013 7.37335 6.12678 9.5 8.75013 9.5C11.3735 9.5 13.5001 7.37335 13.5001 4.75C13.5001 2.12665 11.3735 0 8.75013 0ZM5.50013 4.75C5.50013 2.95507 6.95521 1.5 8.75013 1.5C10.5451 1.5 12.0001 2.95507 12.0001 4.75C12.0001 6.54493 10.5451 8 8.75013 8C6.95521 8 5.50013 6.54493 5.50013 4.75Z" fill-rule="evenodd" clip-rule="evenodd" fill="#666870"/>
-                            <path d="M8.75013 11C6.43658 11 4.30506 11.5259 2.72558 12.4143C1.16962 13.2896 0.000134216 14.6161 0.000134216 16.25L6.78762e-05 16.352C-0.00106187 17.5138 -0.00247979 18.972 1.27655 20.0135C1.90602 20.5261 2.78661 20.8906 3.97634 21.1315C5.1694 21.3729 6.72436 21.5 8.75013 21.5C10.7759 21.5 12.3309 21.3729 13.5239 21.1315C14.7137 20.8906 15.5943 20.5261 16.2237 20.0135C17.5027 18.972 17.5013 17.5138 17.5002 16.352L17.5001 16.25C17.5001 14.6161 16.3307 13.2896 14.7747 12.4143C13.1952 11.5259 11.0637 11 8.75013 11ZM1.50013 16.25C1.50013 15.3987 2.12151 14.4751 3.46098 13.7217C4.77693 12.9815 6.64541 12.5 8.75013 12.5C10.8549 12.5 12.7233 12.9815 14.0393 13.7217C15.3788 14.4751 16.0001 15.3987 16.0001 16.25C16.0001 17.5578 15.9598 18.294 15.2765 18.8504C14.906 19.1522 14.2866 19.4467 13.2263 19.6613C12.1694 19.8752 10.7244 20 8.75013 20C6.77591 20 5.33087 19.8752 4.27393 19.6613C3.21366 19.4467 2.59425 19.1522 2.22372 18.8504C1.54045 18.294 1.50013 17.5578 1.50013 16.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="#666870"/>
+                            <path
+                                d="M8.75013 0C6.12678 0 4.00013 2.12665 4.00013 4.75C4.00013 7.37335 6.12678 9.5 8.75013 9.5C11.3735 9.5 13.5001 7.37335 13.5001 4.75C13.5001 2.12665 11.3735 0 8.75013 0ZM5.50013 4.75C5.50013 2.95507 6.95521 1.5 8.75013 1.5C10.5451 1.5 12.0001 2.95507 12.0001 4.75C12.0001 6.54493 10.5451 8 8.75013 8C6.95521 8 5.50013 6.54493 5.50013 4.75Z"
+                                fill-rule="evenodd" clip-rule="evenodd" fill="#666870" />
+                            <path
+                                d="M8.75013 11C6.43658 11 4.30506 11.5259 2.72558 12.4143C1.16962 13.2896 0.000134216 14.6161 0.000134216 16.25L6.78762e-05 16.352C-0.00106187 17.5138 -0.00247979 18.972 1.27655 20.0135C1.90602 20.5261 2.78661 20.8906 3.97634 21.1315C5.1694 21.3729 6.72436 21.5 8.75013 21.5C10.7759 21.5 12.3309 21.3729 13.5239 21.1315C14.7137 20.8906 15.5943 20.5261 16.2237 20.0135C17.5027 18.972 17.5013 17.5138 17.5002 16.352L17.5001 16.25C17.5001 14.6161 16.3307 13.2896 14.7747 12.4143C13.1952 11.5259 11.0637 11 8.75013 11ZM1.50013 16.25C1.50013 15.3987 2.12151 14.4751 3.46098 13.7217C4.77693 12.9815 6.64541 12.5 8.75013 12.5C10.8549 12.5 12.7233 12.9815 14.0393 13.7217C15.3788 14.4751 16.0001 15.3987 16.0001 16.25C16.0001 17.5578 15.9598 18.294 15.2765 18.8504C14.906 19.1522 14.2866 19.4467 13.2263 19.6613C12.1694 19.8752 10.7244 20 8.75013 20C6.77591 20 5.33087 19.8752 4.27393 19.6613C3.21366 19.4467 2.59425 19.1522 2.22372 18.8504C1.54045 18.294 1.50013 17.5578 1.50013 16.25Z"
+                                fill-rule="evenodd" clip-rule="evenodd" fill="#666870" />
                         </svg>
 
                     </span>
@@ -1094,12 +1053,19 @@
                 <div class="review-modal__field">
                     <span class="review-modal__field-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M10.0096 0.629831C10.0758 0.220941 10.4624 -0.056433 10.8712 0.0097645C10.8966 0.0146093 10.978 0.0298297 11.0207 0.0393323C11.106 0.0583355 11.225 0.0875934 11.3734 0.130819C11.6702 0.217262 12.0848 0.359667 12.5824 0.587803C13.5787 1.04456 14.9045 1.84356 16.2803 3.21936C17.6561 4.59516 18.4551 5.92097 18.9119 6.91725C19.14 7.41487 19.2824 7.82947 19.3688 8.12625C19.4121 8.27466 19.4413 8.39369 19.4603 8.47901C19.4698 8.52168 19.4768 8.55594 19.4816 8.58125L19.4874 8.61245C19.5536 9.02134 19.2787 9.42385 18.8698 9.49005C18.4621 9.55606 18.078 9.28003 18.0102 8.87306C18.0081 8.86213 18.0024 8.83277 17.9962 8.80508C17.9839 8.7497 17.9625 8.66188 17.9287 8.54572C17.861 8.31339 17.7435 7.96806 17.5483 7.54238C17.1585 6.69207 16.4575 5.51789 15.2196 4.28002C13.9818 3.04216 12.8076 2.34117 11.9573 1.95134C11.5316 1.75618 11.1863 1.63865 10.9539 1.57097C10.8378 1.53714 10.6918 1.50363 10.6364 1.4913C10.2294 1.42347 9.94361 1.03755 10.0096 0.629831Z" fill="#666870"/>
-                            <path d="M10.2359 4.0793C10.3497 3.68102 10.7648 3.4504 11.163 3.56419L10.957 4.28534C11.163 3.56419 11.163 3.56419 11.163 3.56419L11.1645 3.56461L11.166 3.56505L11.1694 3.56602L11.1771 3.56834L11.1969 3.5745C11.212 3.57932 11.2308 3.5856 11.2533 3.59357C11.2982 3.60951 11.3575 3.63217 11.4303 3.66337C11.576 3.72581 11.7751 3.82223 12.0196 3.96694C12.5091 4.25662 13.1772 4.7378 13.9622 5.52277C14.7472 6.30775 15.2284 6.97593 15.518 7.4654C15.6628 7.70991 15.7592 7.90897 15.8216 8.05466C15.8528 8.12746 15.8755 8.18682 15.8914 8.23173C15.8994 8.25418 15.9057 8.27301 15.9105 8.28809L15.9166 8.30788L15.919 8.31563L15.9199 8.31896L15.9204 8.3205C15.9204 8.3205 15.9208 8.32194 15.1996 8.52798L15.9208 8.32194C16.0346 8.72021 15.804 9.13533 15.4057 9.24912C15.0108 9.36195 14.5993 9.13619 14.4815 8.74413L14.4778 8.73335C14.4724 8.71832 14.4614 8.68874 14.4429 8.64554C14.4059 8.5592 14.3388 8.41797 14.2272 8.22938C14.0042 7.85264 13.6015 7.28339 12.9016 6.58343C12.2016 5.88348 11.6323 5.48078 11.2556 5.25781C11.067 5.14619 10.9258 5.07909 10.8394 5.04209C10.7962 5.02358 10.7667 5.01254 10.7516 5.00721L10.7409 5.00352C10.3488 4.88564 10.123 4.47419 10.2359 4.0793Z" fill-rule="evenodd" clip-rule="evenodd" fill="#666870"/>
-                            <path d="M1.75745 3.15659C3.43752 1.47653 6.27266 1.60424 7.44248 3.70037L8.09149 4.8633C8.85541 6.23212 8.52987 7.9592 7.41157 9.09117C7.39668 9.11157 7.31774 9.2265 7.30791 9.42732C7.29536 9.68364 7.38639 10.2764 8.30482 11.1948C9.22295 12.113 9.81565 12.2042 10.0721 12.1918C10.2731 12.182 10.3881 12.103 10.4085 12.0881C11.5405 10.9698 13.2676 10.6443 14.6364 11.4082L15.7993 12.0572C17.8954 13.227 18.0231 16.0621 16.3431 17.7422C15.4444 18.6409 14.2495 19.4394 12.8453 19.4926C10.7644 19.5715 7.30913 19.0341 3.88735 15.6123C0.465564 12.1905 -0.0718231 8.7353 0.00706452 6.65437C0.0602974 5.25017 0.858791 4.05525 1.75745 3.15659ZM6.13265 4.43136C5.53363 3.35802 3.92394 3.11142 2.81811 4.21725C2.04276 4.9926 1.5387 5.84842 1.50599 6.71119C1.4402 8.44653 1.86864 11.4723 4.94801 14.5517C8.02737 17.631 11.0531 18.0595 12.7885 17.9937C13.6513 17.961 14.5071 17.4569 15.2824 16.6816C16.3882 15.5757 16.1416 13.966 15.0683 13.367L13.9054 12.718C13.182 12.3143 12.1658 12.452 11.4525 13.1653C11.3825 13.2353 10.9364 13.6515 10.145 13.69C9.33474 13.7294 8.354 13.3653 7.24416 12.2555C6.13395 11.1453 5.77003 10.1643 5.8097 9.35396C5.84846 8.56245 6.26468 8.11685 6.33432 8.04719C7.04764 7.33387 7.18539 6.3177 6.78166 5.59429L6.13265 4.43136Z" fill-rule="evenodd" clip-rule="evenodd" fill="#666870"/>
+                            <path
+                                d="M10.0096 0.629831C10.0758 0.220941 10.4624 -0.056433 10.8712 0.0097645C10.8966 0.0146093 10.978 0.0298297 11.0207 0.0393323C11.106 0.0583355 11.225 0.0875934 11.3734 0.130819C11.6702 0.217262 12.0848 0.359667 12.5824 0.587803C13.5787 1.04456 14.9045 1.84356 16.2803 3.21936C17.6561 4.59516 18.4551 5.92097 18.9119 6.91725C19.14 7.41487 19.2824 7.82947 19.3688 8.12625C19.4121 8.27466 19.4413 8.39369 19.4603 8.47901C19.4698 8.52168 19.4768 8.55594 19.4816 8.58125L19.4874 8.61245C19.5536 9.02134 19.2787 9.42385 18.8698 9.49005C18.4621 9.55606 18.078 9.28003 18.0102 8.87306C18.0081 8.86213 18.0024 8.83277 17.9962 8.80508C17.9839 8.7497 17.9625 8.66188 17.9287 8.54572C17.861 8.31339 17.7435 7.96806 17.5483 7.54238C17.1585 6.69207 16.4575 5.51789 15.2196 4.28002C13.9818 3.04216 12.8076 2.34117 11.9573 1.95134C11.5316 1.75618 11.1863 1.63865 10.9539 1.57097C10.8378 1.53714 10.6918 1.50363 10.6364 1.4913C10.2294 1.42347 9.94361 1.03755 10.0096 0.629831Z"
+                                fill="#666870" />
+                            <path
+                                d="M10.2359 4.0793C10.3497 3.68102 10.7648 3.4504 11.163 3.56419L10.957 4.28534C11.163 3.56419 11.163 3.56419 11.163 3.56419L11.1645 3.56461L11.166 3.56505L11.1694 3.56602L11.1771 3.56834L11.1969 3.5745C11.212 3.57932 11.2308 3.5856 11.2533 3.59357C11.2982 3.60951 11.3575 3.63217 11.4303 3.66337C11.576 3.72581 11.7751 3.82223 12.0196 3.96694C12.5091 4.25662 13.1772 4.7378 13.9622 5.52277C14.7472 6.30775 15.2284 6.97593 15.518 7.4654C15.6628 7.70991 15.7592 7.90897 15.8216 8.05466C15.8528 8.12746 15.8755 8.18682 15.8914 8.23173C15.8994 8.25418 15.9057 8.27301 15.9105 8.28809L15.9166 8.30788L15.919 8.31563L15.9199 8.31896L15.9204 8.3205C15.9204 8.3205 15.9208 8.32194 15.1996 8.52798L15.9208 8.32194C16.0346 8.72021 15.804 9.13533 15.4057 9.24912C15.0108 9.36195 14.5993 9.13619 14.4815 8.74413L14.4778 8.73335C14.4724 8.71832 14.4614 8.68874 14.4429 8.64554C14.4059 8.5592 14.3388 8.41797 14.2272 8.22938C14.0042 7.85264 13.6015 7.28339 12.9016 6.58343C12.2016 5.88348 11.6323 5.48078 11.2556 5.25781C11.067 5.14619 10.9258 5.07909 10.8394 5.04209C10.7962 5.02358 10.7667 5.01254 10.7516 5.00721L10.7409 5.00352C10.3488 4.88564 10.123 4.47419 10.2359 4.0793Z"
+                                fill-rule="evenodd" clip-rule="evenodd" fill="#666870" />
+                            <path
+                                d="M1.75745 3.15659C3.43752 1.47653 6.27266 1.60424 7.44248 3.70037L8.09149 4.8633C8.85541 6.23212 8.52987 7.9592 7.41157 9.09117C7.39668 9.11157 7.31774 9.2265 7.30791 9.42732C7.29536 9.68364 7.38639 10.2764 8.30482 11.1948C9.22295 12.113 9.81565 12.2042 10.0721 12.1918C10.2731 12.182 10.3881 12.103 10.4085 12.0881C11.5405 10.9698 13.2676 10.6443 14.6364 11.4082L15.7993 12.0572C17.8954 13.227 18.0231 16.0621 16.3431 17.7422C15.4444 18.6409 14.2495 19.4394 12.8453 19.4926C10.7644 19.5715 7.30913 19.0341 3.88735 15.6123C0.465564 12.1905 -0.0718231 8.7353 0.00706452 6.65437C0.0602974 5.25017 0.858791 4.05525 1.75745 3.15659ZM6.13265 4.43136C5.53363 3.35802 3.92394 3.11142 2.81811 4.21725C2.04276 4.9926 1.5387 5.84842 1.50599 6.71119C1.4402 8.44653 1.86864 11.4723 4.94801 14.5517C8.02737 17.631 11.0531 18.0595 12.7885 17.9937C13.6513 17.961 14.5071 17.4569 15.2824 16.6816C16.3882 15.5757 16.1416 13.966 15.0683 13.367L13.9054 12.718C13.182 12.3143 12.1658 12.452 11.4525 13.1653C11.3825 13.2353 10.9364 13.6515 10.145 13.69C9.33474 13.7294 8.354 13.3653 7.24416 12.2555C6.13395 11.1453 5.77003 10.1643 5.8097 9.35396C5.84846 8.56245 6.26468 8.11685 6.33432 8.04719C7.04764 7.33387 7.18539 6.3177 6.78166 5.59429L6.13265 4.43136Z"
+                                fill-rule="evenodd" clip-rule="evenodd" fill="#666870" />
                         </svg>
                     </span>
-                    <input type="tel" name="phone" class="review-modal__input"  placeholder="شماره تماس" inputmode="numeric" pattern="[0-9]*"  maxlength="11" autocomplete="tel" required>
+                    <input type="tel" name="phone" class="review-modal__input" placeholder="شماره تماس"
+                        inputmode="numeric" pattern="[0-9]*" maxlength="11" autocomplete="tel" required>
                 </div>
 
                 <!-- متن دیدگاه -->
@@ -1163,6 +1129,75 @@
         </div>
     </div>
 
+    <div class="review-modal notify-modal" id="notifyModal" aria-hidden="true">
+        <div class="review-modal__backdrop" id="notifyModalBackdrop"></div>
+        <div class="review-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="notifyModalTitle">
+            <div class="review-modal__handle" aria-hidden="true"></div>
+
+            <div class="review-modal__header">
+                <div class="review-modal__title-wrap">
+                    <span class="review-modal__badge" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"
+                                stroke="#34446E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <h3 class="review-modal__title" id="notifyModalTitle">اطلاع‌رسانی موجود شدن کالا</h3>
+                </div>
+
+                <button type="button" class="review-modal__close" id="closeNotifyModalBtn" aria-label="بستن پنجره">
+                    <svg class="review-modal__close-icon--mobile" width="22" height="22" viewBox="0 0 24 24"
+                        fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="#202A44" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <svg class="review-modal__close-icon--desktop" width="22" height="22" viewBox="0 0 24 24"
+                        fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="#202A44" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <p class="notify-modal__desc">
+                شماره موبایل خود را وارد کنید تا به محض موجود شدن قاب برای <strong id="notifyDeviceName">گوشی
+                    شما</strong> اطلاع دهیم:
+            </p>
+
+            <form class="review-modal__form" id="notifySubmitForm">
+                <div class="review-modal__field">
+                    <span class="review-modal__field-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <rect x="6" y="2" width="12" height="20" rx="3" stroke="#6484A8" stroke-width="1.8" />
+                            <circle cx="12" cy="18" r="1" fill="#6484A8" />
+                        </svg>
+                    </span>
+                    <input type="tel" name="notify_phone" id="notifyPhoneInput"
+                        class="review-modal__input notify-modal__phone-input"
+                        placeholder="شماره موبایل (مثلاً 09123456789)" inputmode="numeric" pattern="09[0-9]{9}"
+                        maxlength="11" required>
+                </div>
+
+                <button type="submit" class="review-modal__submit">ثبت</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نوار ثابت پایین موبایل (شناور مطابق طرح) -->
+    <div class="sticky-bar is-hidden" id="mobileStickyBar">
+        <div class="sticky-bar__inner">
+            <div class="sticky-bar__price-box">
+                <span class="sticky-bar__label">مبلغ قابل پرداخت</span>
+                <span class="sticky-bar__amount" id="mobilePriceVal">۱۹۸,۰۰۰ <small>تومان</small></span>
+            </div>
+
+            <button type="button" class="btn-primary sticky-bar__btn product__add-btn" id="mobileAddToCartBtn"
+                data-in-cart="false">
+                <span class="btn-label-swap">
+                    <span class="btn-label-swap__text btn-label-swap__text--default">افزودن به سبد خرید</span>
+                    <span class="btn-label-swap__text btn-label-swap__text--added">مشاهده سبد خرید</span>
+                </span>
+            </button>
+        </div>
+    </div>
     <script src="./assets/js/swiper-bundle.min.js"></script>
     <script src="./assets/js/header.js"></script>
     <script src="./assets/js/public.js"></script>
