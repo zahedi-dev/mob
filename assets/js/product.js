@@ -175,33 +175,121 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* =========================================
-       ۳. تب‌های راهنمای جنس قاب / توضیحات / نظرات
-       ========================================= */
-    const tabBtns = document.querySelectorAll('.product-tabs__btn');
-    const tabPanels = document.querySelectorAll('.product-tabs__panel');
+        ۳. منوی چسبان (Sticky) و Scroll-Spy با انیمیشن نشانگر فعال
+        ========================================= */
+    (() => {
+        const navWrap = document.getElementById('productSectionsNavWrap');
+        const nav = document.getElementById('productSectionsNav');
+        const indicator = document.getElementById('productSectionsIndicator');
+        const links = [...document.querySelectorAll('.product-sections__link')];
+        const blocks = links
+            .map((link) => document.getElementById(link.dataset.target))
+            .filter(Boolean);
 
-    tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const target = btn.getAttribute('data-tab');
+        if (!nav || !indicator || !links.length || !blocks.length) return;
 
-            tabBtns.forEach((b) => {
-                b.classList.remove('product-tabs__btn--active');
-                b.setAttribute('aria-selected', 'false');
+        let activeId = links[0].dataset.target;
+        let isClickScrolling = false;
+        let clickScrollTimer = null;
+
+        // جابه‌جایی انیمیشنی خط زرد زیر لینک فعال (سازگار با RTL)
+        function moveIndicator(activeLink) {
+            if (!activeLink) return;
+            const navRect = nav.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            // فاصله از لبه راست کانتینر در RTL
+            const offsetRight = linkRect.right - navRect.right;
+            indicator.style.width = `${linkRect.width}px`;
+            indicator.style.transform = `translate3d(${offsetRight}px, 0, 0)`;
+        }
+
+        function setActiveLink(id) {
+            if (!id) return;
+            activeId = id;
+            let activeEl = null;
+
+            links.forEach((link) => {
+                const isMatch = link.dataset.target === id;
+                link.classList.toggle('product-sections__link--active', isMatch);
+                link.setAttribute('aria-current', isMatch ? 'true' : 'false');
+                if (isMatch) activeEl = link;
             });
-            btn.classList.add('product-tabs__btn--active');
-            btn.setAttribute('aria-selected', 'true');
 
-            tabPanels.forEach((panel) => {
-                if (panel.id === `tab-${target}`) {
-                    panel.classList.add('product-tabs__panel--active');
-                    panel.removeAttribute('hidden');
-                } else {
-                    panel.classList.remove('product-tabs__panel--active');
-                    panel.setAttribute('hidden', '');
-                }
+            if (activeEl) moveIndicator(activeEl);
+        }
+
+        // کلیک روی هر لینک -> اسکرول نرم به سکشن مربوطه + حرکت فوری نشانگر
+        links.forEach((link) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.dataset.target;
+                const targetEl = document.getElementById(targetId);
+                if (!targetEl) return;
+
+                isClickScrolling = true;
+                clearTimeout(clickScrollTimer);
+                setActiveLink(targetId);
+
+                const navHeight = navWrap ? navWrap.offsetHeight : 56;
+                const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - navHeight - 16;
+
+                window.scrollTo({
+                    top: Math.max(0, targetTop),
+                    behavior: 'smooth'
+                });
+
+                clickScrollTimer = setTimeout(() => {
+                    isClickScrolling = false;
+                }, 750);
             });
         });
-    });
+
+        // تشخیص بخش فعال هنگام اسکرول + افزودن سایه به نوار هنگام فیکس شدن
+        function onScroll() {
+            if (navWrap) {
+                const rect = navWrap.getBoundingClientRect();
+                navWrap.classList.toggle('is-stuck', rect.top <= 1);
+            }
+
+            if (isClickScrolling) return;
+
+            const navHeight = navWrap ? navWrap.offsetHeight : 56;
+            const triggerLine = navHeight + 48;
+
+            // اگر به انتهای صفحه رسید، آخرین بخش (نظرات) فعال شود
+            const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+            if (nearBottom) {
+                setActiveLink(blocks[blocks.length - 1].id);
+                return;
+            }
+
+            let currentId = blocks[0].id;
+            for (const block of blocks) {
+                if (block.getBoundingClientRect().top <= triggerLine) {
+                    currentId = block.id;
+                }
+            }
+
+            if (currentId !== activeId) {
+                setActiveLink(currentId);
+            }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', () => {
+            const currentLink = links.find((l) => l.dataset.target === activeId) || links[0];
+            moveIndicator(currentLink);
+        });
+
+        // مقداردهی اولیه نشانگر پس از بارگذاری کامل فونت‌ها
+        requestAnimationFrame(() => setActiveLink(activeId));
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                const currentLink = links.find((l) => l.dataset.target === activeId) || links[0];
+                moveIndicator(currentLink);
+            });
+        }
+    })();
 
     /* =========================================
      ۴. آکاردئون راهنمای انتخاب جنس قاب
@@ -931,10 +1019,10 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
 
 
-   let cartToastEl = null;
+    let cartToastEl = null;
     let cartToastTimer = null;
     let cartToastFillTimer = null;
-    
+
     const buildCartToastInnerHTML = (iconHtml, title, subtitle, isOverlay = false) => `
         <div class="cart-toast__main">
             <span class="cart-toast__icon" aria-hidden="true">${iconHtml}</span>
@@ -1435,5 +1523,45 @@ document.addEventListener('DOMContentLoaded', () => {
                 return `<svg class="review-card__rating-star${filledClass}" width="14" height="14" viewBox="0 0 22 21" fill="none" aria-hidden="true"><path d="${starPath}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
             }).join('');
         });
+    })();
+
+    /* =========================================
+       مشاهده بیشتر / کمتر توضیحات محصول
+       ========================================= */
+    (() => {
+        const wrapper = document.querySelector('.product-desc__wrap');
+        if (!wrapper) return;
+
+        const paragraph = wrapper.querySelector('.product-tabs__intro');
+        const button = wrapper.querySelector('.product-desc__toggle');
+        if (!paragraph || !button) return;
+
+        button.setAttribute('aria-expanded', 'false');
+
+        // بررسی اینکه آیا متن از ۴ خط بیشتر هست یا نه
+        const checkLength = () => {
+            if (wrapper.classList.contains('active')) return;
+            wrapper.classList.remove('is-short');
+            const isOverflowing = paragraph.scrollHeight > paragraph.clientHeight + 2;
+            wrapper.classList.toggle('is-short', !isOverflowing);
+        };
+
+        button.addEventListener('click', () => {
+            const isExpanded = wrapper.classList.toggle('active');
+            button.setAttribute('aria-expanded', String(isExpanded));
+
+            const textNode = [...button.childNodes].find(
+                (node) => node.nodeType === Node.TEXT_NODE
+            );
+
+            if (textNode) {
+                textNode.textContent = isExpanded
+                    ? 'مشاهده کمتر '
+                    : 'مشاهده بیشتر ';
+            }
+        });
+
+        requestAnimationFrame(checkLength);
+        window.addEventListener('resize', checkLength);
     })();
 });
