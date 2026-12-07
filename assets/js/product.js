@@ -12,16 +12,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // ساخت اسلایدهای عکس بزرگ از روی همان یک بار خروجی PHP در تامبنیل‌ها
         swiperWrapper.innerHTML = '';
-        thumbs.forEach((thumb) => {
+        const fancyboxItems = [];
+
+        thumbs.forEach((thumb, idx) => {
             const imgEl = thumb.querySelector('img');
             const fullSrc = thumb.getAttribute('data-img') || imgEl?.getAttribute('src') || '';
             const altText = imgEl?.getAttribute('alt') || thumb.getAttribute('aria-label') || '';
 
+            fancyboxItems.push({
+                src: fullSrc,
+                caption: altText
+            });
+
             const slide = document.createElement('div');
             slide.className = 'swiper-slide';
-            slide.innerHTML = `<img src="${fullSrc}" alt="${altText}" class="gallery__main-img" width="500" height="600">`;
+            slide.innerHTML = `<img src="${fullSrc}" alt="${altText}" class="gallery__main-img" data-slide-index="${idx}" width="500" height="600" style="cursor: zoom-in;">`;
             swiperWrapper.appendChild(slide);
         });
+
+        // باز کردن خود Fancybox با کلیک روی عکس بزرگ اسلایدر
+        if (typeof Fancybox !== 'undefined') {
+            swiperWrapper.addEventListener('click', (e) => {
+                const clickedImg = e.target.closest('.gallery__main-img');
+                if (!clickedImg) return;
+                const startIndex = Number(clickedImg.dataset.slideIndex ?? mainSwiper.activeIndex ?? 0);
+                Fancybox.show(fancyboxItems, {
+                    startIndex,
+                    Carousel: {
+                        infinite: true
+                    }
+                });
+            });
+        }
 
         const initialIndex = Math.max(
             0,

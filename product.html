@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>قاب چهارخونه دخترانه کد ۲۰۰۲ | خرید قاب گوشی از قاب موب</title>
     <meta name="description" content="مشاهده دسته‌بندی و محصولات قاب گوشی با طرح تیم‌های باشگاهی" />
+    <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css"
+/>
     <link rel="stylesheet" href="./assets/css/fonts.css" />
     <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
     <link rel="stylesheet" href="./assets/css/config.css" />
@@ -1043,13 +1047,14 @@
                                 d="M8.75013 11C6.43658 11 4.30506 11.5259 2.72558 12.4143C1.16962 13.2896 0.000134216 14.6161 0.000134216 16.25L6.78762e-05 16.352C-0.00106187 17.5138 -0.00247979 18.972 1.27655 20.0135C1.90602 20.5261 2.78661 20.8906 3.97634 21.1315C5.1694 21.3729 6.72436 21.5 8.75013 21.5C10.7759 21.5 12.3309 21.3729 13.5239 21.1315C14.7137 20.8906 15.5943 20.5261 16.2237 20.0135C17.5027 18.972 17.5013 17.5138 17.5002 16.352L17.5001 16.25C17.5001 14.6161 16.3307 13.2896 14.7747 12.4143C13.1952 11.5259 11.0637 11 8.75013 11ZM1.50013 16.25C1.50013 15.3987 2.12151 14.4751 3.46098 13.7217C4.77693 12.9815 6.64541 12.5 8.75013 12.5C10.8549 12.5 12.7233 12.9815 14.0393 13.7217C15.3788 14.4751 16.0001 15.3987 16.0001 16.25C16.0001 17.5578 15.9598 18.294 15.2765 18.8504C14.906 19.1522 14.2866 19.4467 13.2263 19.6613C12.1694 19.8752 10.7244 20 8.75013 20C6.77591 20 5.33087 19.8752 4.27393 19.6613C3.21366 19.4467 2.59425 19.1522 2.22372 18.8504C1.54045 18.294 1.50013 17.5578 1.50013 16.25Z"
                                 fill-rule="evenodd" clip-rule="evenodd" fill="#666870" />
                         </svg>
-
                     </span>
-                    <input type="text" name="fullname" class="review-modal__input" placeholder="نام و نام خانوادگی"
-                        required>
+                    <div class="review-modal__control">
+                        <input type="text" name="fullname" id="reviewFullnameInput" class="review-modal__input"
+                            placeholder=" " required>
+                        <label for="reviewFullnameInput" class="review-modal__label">نام و نام خانوادگی</label>
+                    </div>
                 </div>
 
-                <!-- شماره تماس -->
                 <div class="review-modal__field">
                     <span class="review-modal__field-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1064,14 +1069,21 @@
                                 fill-rule="evenodd" clip-rule="evenodd" fill="#666870" />
                         </svg>
                     </span>
-                    <input type="tel" name="phone" class="review-modal__input" placeholder="شماره تماس"
-                        inputmode="numeric" pattern="[0-9]*" maxlength="11" autocomplete="tel" required>
+                    <div class="review-modal__control">
+                        <input type="tel" name="phone" id="reviewPhoneInput" class="review-modal__input"
+                            placeholder=" " inputmode="numeric" pattern="[0-9]*" maxlength="11" autocomplete="tel"
+                            required>
+                        <label for="reviewPhoneInput" class="review-modal__label">شماره تماس</label>
+                    </div>
                 </div>
 
                 <!-- متن دیدگاه -->
                 <div class="review-modal__field review-modal__field--textarea">
-                    <textarea name="comment" class="review-modal__textarea" rows="4" placeholder="متن دیدگاه شما"
-                        required></textarea>
+                    <div class="review-modal__control">
+                        <textarea name="comment" id="reviewCommentTextarea" class="review-modal__textarea" rows="4"
+                            placeholder=" " required></textarea>
+                        <label for="reviewCommentTextarea" class="review-modal__label">متن دیدگاه شما</label>
+                    </div>
                 </div>
 
                 <!-- امتیاز دهی با ستاره -->
@@ -1198,6 +1210,8 @@
             </button>
         </div>
     </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
     <script src="./assets/js/swiper-bundle.min.js"></script>
     <script src="./assets/js/header.js"></script>
     <script src="./assets/js/public.js"></script>

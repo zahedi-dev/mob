@@ -363,29 +363,8 @@
 }
 
 .product__desktop-actions {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-top: 16px;
-    flex-direction: column;
-    overflow: hidden;
-    max-height: 200px;
-    opacity: 1;
-    transform: translateY(0);
-    transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.28s ease,
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        margin-top 0.3s ease;
+    display: none;
 }
-
-.product__desktop-actions.is-hidden {
-    max-height: 0;
-    opacity: 0;
-    margin-top: 0;
-    transform: translateY(-8px);
-    pointer-events: none;
-}
-
 /* =========================================
    5. تب‌ها و آکاردئون راهنما (Tabs & Accordion)
    ========================================= */
@@ -1314,8 +1293,10 @@
     flex-direction: column;
     gap: 14px;
 }
-
-.review-modal__field {
+/* =========================================
+   لیبل شناور روی بوردر (Outlined Notch Label) - فقط فرم ثبت نظر
+   ========================================= */
+#reviewSubmitForm .review-modal__field {
     position: relative;
     display: flex;
     align-items: center;
@@ -1324,21 +1305,109 @@
     border-radius: 14px;
     padding: 0 14px;
     height: 48px;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.22s ease;
 }
 
-.review-modal__field--textarea {
+#reviewSubmitForm .review-modal__field--textarea {
     height: auto;
+    min-height: 104px;
     align-items: flex-start;
     padding: 12px 14px;
 }
 
-.review-modal__field-icon {
+#reviewSubmitForm .review-modal__field-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-left: 10px;
     flex-shrink: 0;
+}
+
+#reviewSubmitForm .review-modal__control {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+#reviewSubmitForm .review-modal__field--textarea .review-modal__control {
+    align-items: flex-start;
+    min-height: 80px;
+}
+
+#reviewSubmitForm .review-modal__input,
+#reviewSubmitForm .review-modal__textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #202A44;
+    text-align: right;
+    padding: 0;
+    line-height: 1.6;
+}
+
+#reviewSubmitForm .review-modal__textarea {
+    resize: none;
+    line-height: 1.7;
+}
+
+#reviewSubmitForm .review-modal__label {
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 6px;
+    border-radius: 6px;
+    background-color: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgb(102, 104, 112);
+    pointer-events: none;
+    white-space: nowrap;
+    transform-origin: right center;
+    transition: top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                right 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.15s ease,
+                color 0.2s ease;
+}
+
+#reviewSubmitForm .review-modal__field--textarea .review-modal__label {
+    top: 2px;
+    transform: translateY(0);
+}
+
+/* قرار گرفتن دقیق روی خط بوردر بالایی با پس‌زمینه سفیدِ هم‌رنگ کادر (بریدن خط بوردر زیر متن) */
+#reviewSubmitForm .review-modal__input:focus ~ .review-modal__label,
+#reviewSubmitForm .review-modal__input:not(:placeholder-shown) ~ .review-modal__label,
+#reviewSubmitForm .review-modal__input:-webkit-autofill ~ .review-modal__label {
+    top: -1px;
+    right: -28px; /* تراز شدن دقیق با لبه راست کادر اصلی (جبران عرض آیکون) */
+    transform: translateY(-50%) scale(0.84);
+    background-color: #ffffff;
+    color: #34446E;
+    font-weight: 600;
+}
+
+/* برای textarea که آیکون ندارد */
+#reviewSubmitForm .review-modal__textarea:focus ~ .review-modal__label,
+#reviewSubmitForm .review-modal__textarea:not(:placeholder-shown) ~ .review-modal__label {
+    top: -13px;
+    right: -4px;
+    transform: translateY(-50%) scale(0.84);
+    background-color: #ffffff;
+    color: #34446E;
+    font-weight: 600;
+}
+
+#reviewSubmitForm .review-modal__field:focus-within {
+    border-color: #34446E;
 }
 
 .review-modal__input,
@@ -1461,7 +1530,7 @@
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    margin-top: 4px;
+    margin-top: 14px;
     transition: background-color 0.2s ease;
 }
 
@@ -1892,6 +1961,12 @@
     height: 36px;
     flex-shrink: 0;
     cursor: pointer;
+}
+.f-thumbs.is-modern .f-thumbs__slide button{
+    background: #fff;
+}
+.f-thumbs img{
+    object-fit: contain;
 }
 /* =========================================
    10. واکنش‌گرایی دسکتاپ (Desktop >= 992px)
